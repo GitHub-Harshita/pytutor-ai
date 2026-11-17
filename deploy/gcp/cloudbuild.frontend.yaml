@@ -1,0 +1,10 @@
+# Builds the frontend image with the backend URL as a build argument.
+# Used by deploy.sh:  gcloud builds submit frontend --config deploy/gcp/cloudbuild.frontend.yaml --substitutions ...
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}", "--build-arg", "VITE_API_URL=${_API_URL}", "."]
+images:
+  - "${_IMAGE}"
+substitutions:
+  _IMAGE: ""
+  _API_URL: ""

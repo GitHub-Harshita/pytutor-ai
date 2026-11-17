@@ -1,0 +1,989 @@
+[
+  {
+    "id": "intro",
+    "chapter": "Chapter 1: Basics",
+    "title": "Introduction to Python",
+    "kind": "theory",
+    "explanation": "Python is one of the most popular programming languages in the world, and here is the best part: it reads almost like plain English! Imagine you want to tell a computer to print your name. In Python you just write: print and then your name in quotes. That is it! No complicated symbols or long setup. Python was created by Guido van Rossum in 1991 and was named after the famous British comedy show Monty Python, not the snake! Today Python is used by companies like Google, Netflix, ISRO, and even hospitals. Scientists use it for research. Teachers use it for education. You will find Python everywhere. And because it is so beginner-friendly, it is the perfect first language for you to learn.",
+    "caption": "Python is a beginner-friendly language used everywhere: web, AI, science, and games.",
+    "quiz": {
+      "question": "Who created Python?",
+      "options": [
+        "Dennis Ritchie",
+        "Linus Torvalds",
+        "Guido van Rossum",
+        "Bill Gates"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "What is Python?",
+      "cards": [
+        {
+          "icon": "🌐",
+          "label": "Web",
+          "desc": "Build websites"
+        },
+        {
+          "icon": "🤖",
+          "label": "AI",
+          "desc": "Machine learning"
+        },
+        {
+          "icon": "📊",
+          "label": "Data",
+          "desc": "Data science"
+        },
+        {
+          "icon": "🎮",
+          "label": "Games",
+          "desc": "Game dev"
+        }
+      ],
+      "lines": [
+        "Python is a ==beginner-friendly== programming language that reads like English.",
+        "",
+        "→ Created by [[Guido van Rossum]] in 1991",
+        "→ Named after [[Monty Python]] (a comedy show, not the snake!)",
+        "→ Used by Google, Netflix, ISRO, hospitals and more",
+        "",
+        "Python is the most popular first programming language in the world."
+      ]
+    }
+  },
+  {
+    "id": "install",
+    "chapter": "Chapter 1: Basics",
+    "title": "Setup & Installation",
+    "kind": "theory",
+    "explanation": "Setting up Python on your computer is easier than you might think. First go to python.org, that is the official website, and click the big yellow Download button. Python is completely free. Once the file downloads, run it like any other program. On Windows there is one very important step: make sure you tick the checkbox that says Add Python to PATH before clicking Install. This lets your computer find Python from anywhere. On a Mac or Linux computer, Python is often already installed. After installing, you can test it by opening a terminal or command prompt and typing python with two dashes version. If Python replies with a version number like 3.11, you are all set and ready to write your first program!",
+    "caption": "Download Python free from python.org. On Windows tick Add Python to PATH. Test with python --version.",
+    "quiz": {
+      "question": "Where do you download Python from?",
+      "options": [
+        "google.com",
+        "python.org",
+        "github.com",
+        "microsoft.com"
+      ],
+      "answer": 1
+    },
+    "whiteboard": {
+      "title": "Installing Python",
+      "cards": [
+        {
+          "icon": "⬇️",
+          "label": "Download",
+          "desc": "python.org"
+        },
+        {
+          "icon": "▶️",
+          "label": "Install",
+          "desc": "Run setup file"
+        },
+        {
+          "icon": "✅",
+          "label": "Test",
+          "desc": "python --version"
+        },
+        {
+          "icon": "💻",
+          "label": "Code!",
+          "desc": "You are ready"
+        }
+      ],
+      "lines": [
+        "Download Python from [[python.org]]: it is completely free!",
+        "",
+        "→ Windows: Tick ==Add Python to PATH== during install",
+        "→ Mac/Linux: May already be installed",
+        "→ Test: Open terminal, type [[python --version]]",
+        "",
+        "If you see a version number like 3.11, you are ready to code!"
+      ]
+    }
+  },
+  {
+    "id": "helloworld",
+    "chapter": "Chapter 1: Basics",
+    "title": "Hello World Program",
+    "kind": "code",
+    "explanation": "Every programmer in the world starts with Hello World. It is a tradition that goes back to the 1970s. Writing Hello World means you are telling the computer to display that message on the screen. In Python this is incredibly simple. You just write the word print, then open a bracket, then write your message inside quote marks, then close the bracket. Python will display whatever you put inside those quotes. You can change it to say Hello Arjun or Namaste India or anything you like. The print function is your way of talking to the world: whatever you give it, it shows on screen.",
+    "caption": "print() shows output on screen. Put text in quotes, numbers without. This is your first Python program!",
+    "quiz": {
+      "question": "Which function shows output in Python?",
+      "options": [
+        "show()",
+        "display()",
+        "print()",
+        "output()"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# My very first Python program\nprint(\"Hello, World!\")\n\n# You can print anything you want\nprint(\"Namaste India!\")\n\n# Numbers work too\nprint(2024)\nprint(10 + 5)",
+      "narrations": [
+        "This is a comment: Python ignores it. Comments are notes for humans reading the code.",
+        "print is a built-in function. Brackets hold what you want to show. The message inside quotes is called a string.",
+        "",
+        "Another comment introducing the next example.",
+        "You can print any text you like inside the quotes. Try changing this to your name!",
+        "",
+        "Comments can appear anywhere.",
+        "You can print numbers directly, no quotes needed.",
+        "Python can do arithmetic too. This prints 15."
+      ],
+      "output": [
+        "Hello, World!",
+        "Namaste India!",
+        "2024",
+        "15"
+      ],
+      "outputExplanation": "Each print statement shows one line. Strings print as-is, and Python calculated 10+5 to give 15.",
+      "summary": "print() is the most important function you will learn today. It shows output on screen."
+    }
+  },
+  {
+    "id": "comments",
+    "chapter": "Chapter 1: Basics",
+    "title": "Comments in Python",
+    "kind": "theory",
+    "explanation": "As your programs get longer, they can become hard to understand, even for you! This is where comments come in. A comment is a line that Python completely ignores when running your code. It is purely for humans to read. In Python you start a comment with the hash symbol. Everything after the hash on that line is a comment. You can use comments to explain what your code does, leave notes for yourself, or temporarily disable a line without deleting it. Good programmers use comments generously. When you come back to your own code a week later, comments help you remember what you were thinking. Think of them as little sticky notes inside your code.",
+    "caption": "Use # to write comments. Python ignores them. They help humans understand your code.",
+    "quiz": {
+      "question": "How do you start a comment in Python?",
+      "options": [
+        "//",
+        "/* */",
+        "#",
+        "--"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "Comments in Python",
+      "cards": [
+        {
+          "icon": "📝",
+          "label": "Explain",
+          "desc": "What does this do?"
+        },
+        {
+          "icon": "🔇",
+          "label": "Disable",
+          "desc": "Skip a line temporarily"
+        },
+        {
+          "icon": "🗒️",
+          "label": "Notes",
+          "desc": "Reminders for yourself"
+        }
+      ],
+      "lines": [
+        "A ==comment== is a note in your code that Python completely ignores.",
+        "",
+        "→ Start with [[#]] (the hash symbol)",
+        "→ Everything after # on that line is a comment",
+        "→ Python skips comments when running code",
+        "",
+        "Comments help ==humans== understand code. They are like sticky notes!"
+      ]
+    }
+  },
+  {
+    "id": "datatypes",
+    "chapter": "Chapter 2: Data",
+    "title": "Data Types",
+    "kind": "theory",
+    "explanation": "In Python, every piece of data has a type. Think of it like containers in a kitchen. You would not put water in a paper bag, or store flour in a glass. Different data needs different types of containers. The main data types in Python are: int for whole numbers like your age or score; int is short for integer. float for decimal numbers like your height or temperature; float means numbers that float around the decimal point. str for text; str is short for string, like a string of characters. And bool for True or False values; bool is short for boolean, used for yes or no decisions. Python is smart enough to figure out the type automatically when you create a variable. You can check the type of anything using the built-in type function.",
+    "caption": "Python has 4 main types: int (whole numbers), float (decimals), str (text), bool (True/False).",
+    "quiz": {
+      "question": "Which data type stores text in Python?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "Data Types in Python",
+      "cards": [
+        {
+          "icon": "🔢",
+          "label": "int",
+          "desc": "Whole numbers"
+        },
+        {
+          "icon": "🌊",
+          "label": "float",
+          "desc": "Decimal numbers"
+        },
+        {
+          "icon": "📝",
+          "label": "str",
+          "desc": "Text & characters"
+        },
+        {
+          "icon": "✅",
+          "label": "bool",
+          "desc": "True or False"
+        }
+      ],
+      "lines": [
+        "Python has 4 main data types for beginners:",
+        "",
+        "→ [[int]]: whole numbers like 10, 99, 2024",
+        "→ [[float]]: decimal numbers like 3.14, 1.75",
+        "→ [[str]]: text like \"Hello\" or \"Arjun\"",
+        "→ [[bool]]: only True or False",
+        "",
+        "Use ==type()== to find the data type of anything!"
+      ]
+    }
+  },
+  {
+    "id": "variables",
+    "chapter": "Chapter 2: Data",
+    "title": "Variables",
+    "kind": "code",
+    "explanation": "A variable is like a labelled box where you store data. Imagine you have a box labelled score. You put the number 95 inside it. Later you can open that box and use the number, or change it to 98. In Python, creating a variable is simple: you just write the name, an equals sign, and the value. There are no special keywords needed unlike some other languages. Variable names can have letters, numbers, and underscores but must start with a letter. Python is case-sensitive, so Score and score are two different variables. Choose clear, meaningful names. A variable named student_age is much better than just x.",
+    "caption": "Variables store data. Use = to assign values. Names should be clear and meaningful.",
+    "quiz": {
+      "question": "What symbol is used to assign a value to a variable?",
+      "options": [
+        ":",
+        "==",
+        "=",
+        "->"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# Storing data in variables\nname    = \"Priya\"\nage     = 14\nscore   = 95.5\npassed  = True\n\nprint(name, \"scored\", score)\n\n# Variables can be updated\nscore = 98\nprint(\"New score:\", score)",
+      "narrations": [
+        "Comment: we are about to create some variables.",
+        "name stores a string: the text Priya. Quotes are required around text values.",
+        "age stores an integer: the whole number 14. No quotes needed for numbers.",
+        "score stores a float: a decimal number 95.5.",
+        "passed stores a boolean: True means yes, she passed.",
+        "",
+        "We print multiple things separated by commas. Python adds a space between them automatically.",
+        "",
+        "Variables can be reassigned at any time. The old value is replaced by the new one.",
+        "score is reassigned to 98. The old value 95.5 is gone.",
+        "We print the new value to confirm the update worked."
+      ],
+      "output": [
+        "Priya scored 95.5",
+        "New score: 98"
+      ],
+      "outputExplanation": "The print with multiple values joined them with spaces. Then score was updated and the new value printed.",
+      "summary": "Variables store data with a name. Use = to assign a value. You can change them anytime."
+    }
+  },
+  {
+    "id": "input",
+    "chapter": "Chapter 2: Data",
+    "title": "Taking User Input",
+    "kind": "code",
+    "explanation": "So far our programs have had fixed data. But real programs need to respond to what the user types! That is what the input function is for. When Python runs input, it pauses the program, shows a message to the user, and waits for them to type something and press Enter. Whatever they type comes back as a string. This is very important: input always returns text, even if the user types a number. So if you need to do math with the input, you must convert it first. Use int to convert to a whole number, or float to convert to a decimal. This is called type conversion or casting. Let me show you how it works step by step.",
+    "caption": "input() waits for user to type. It always returns a string. Use int() or float() to convert for math.",
+    "quiz": {
+      "question": "What does input() always return?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# Getting input from the user\nname = input(\"What is your name? \")\nprint(\"Hello,\", name)\n\n# Converting input to a number\nage_text = input(\"Your age: \")\nage      = int(age_text)\nprint(\"In 5 years you will be\", age + 5)",
+      "narrations": [
+        "Comment: we are asking for user input.",
+        "input() shows the message as a prompt. Python waits for the user to type their name and press Enter. The typed text goes into name.",
+        "We greet the user by name using print.",
+        "",
+        "Comment: we need a number for math, so we must convert the input.",
+        "We store the raw input text in age_text. Remember it is a string even if they type a number.",
+        "int() converts the string to an integer. Now age holds the numeric value.",
+        "We add 5 to age; this works because age is now an integer. Python calculates and prints the result."
+      ],
+      "output": [
+        "What is your name? Arjun",
+        "Hello, Arjun",
+        "Your age: 14",
+        "In 5 years you will be 19"
+      ],
+      "outputExplanation": "The program greeted the user by name. After converting the age string to int, it calculated age plus 5 correctly.",
+      "summary": "input() pauses and waits for the user to type. It always returns a string. Convert with int() for math.",
+      "stdin": "Arjun\n14"
+    }
+  },
+  {
+    "id": "operators",
+    "chapter": "Chapter 2: Data",
+    "title": "Operators",
+    "kind": "theory",
+    "explanation": "Operators are symbols that perform operations on values. Think of them as the action words in a math sentence. Python has arithmetic operators for calculations: plus for addition, minus for subtraction, star for multiplication, slash for division. There is also double star for power, so 2 to the power 3 gives 8. And double slash for floor division which rounds down. The percent sign gives you the remainder after division; this is called the modulo operator and it is very useful in programming. Comparison operators compare two values and give True or False. These include double equals for is equal to, exclamation equals for not equal, greater than, less than, and their or-equal versions.",
+    "caption": "Arithmetic: + - * / ** % //. Comparison: == != > < >= <=. Comparison gives True or False.",
+    "quiz": {
+      "question": "What does the % operator do?",
+      "options": [
+        "Multiply",
+        "Divide",
+        "Give remainder",
+        "Give power"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "Operators in Python",
+      "cards": [
+        {
+          "icon": "➕",
+          "label": "Add",
+          "desc": "a + b"
+        },
+        {
+          "icon": "✖️",
+          "label": "Multiply",
+          "desc": "a * b"
+        },
+        {
+          "icon": "💪",
+          "label": "Power",
+          "desc": "a ** b"
+        },
+        {
+          "icon": "🔄",
+          "label": "Modulo",
+          "desc": "a % b"
+        }
+      ],
+      "lines": [
+        "==Arithmetic== operators do math:",
+        "→ [[+  -  *  /]] Add, Subtract, Multiply, Divide",
+        "→ [[**]] Power (2**3 = 8)",
+        "→ [[%]]  Modulo: remainder (10%3 = 1)",
+        "→ [[//]] Floor division: rounds down",
+        "",
+        "==Comparison== operators give True/False:",
+        "→ [[== != > < >= <=]]"
+      ]
+    }
+  },
+  {
+    "id": "ifelse",
+    "chapter": "Chapter 3: Control Flow",
+    "title": "If / Else Conditions",
+    "kind": "theory",
+    "explanation": "Conditions let your program make decisions. This is what makes programs feel intelligent. Imagine a security guard at the door: if you are above 18 you can enter, else you cannot. In Python, we write this using the if keyword followed by a condition. If the condition is True, the indented block of code runs. If it is False, Python skips it. You can add an else block for the alternative action. You can also check multiple conditions with elif, which is short for else if. The key thing to remember is that Python uses indentation, 4 spaces, to define which code belongs inside the if block. This is different from most other languages that use curly brackets.",
+    "caption": "if runs when condition is True. elif checks another. else is the fallback. Indent with 4 spaces!",
+    "quiz": {
+      "question": "What keyword means \"otherwise check another condition\"?",
+      "options": [
+        "or",
+        "else",
+        "elif",
+        "then"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "If / Else in Python",
+      "cards": [
+        {
+          "icon": "✅",
+          "label": "if True",
+          "desc": "Run this code"
+        },
+        {
+          "icon": "↔️",
+          "label": "elif",
+          "desc": "Another check"
+        },
+        {
+          "icon": "❌",
+          "label": "else",
+          "desc": "Otherwise this"
+        }
+      ],
+      "lines": [
+        "==Conditions== let your program make decisions.",
+        "",
+        "→ [[if]]: runs code when condition is True",
+        "→ [[elif]]: check another condition (else if)",
+        "→ [[else]]: runs when all conditions are False",
+        "",
+        "Indentation (4 spaces) is ==required==: it defines the block!"
+      ]
+    }
+  },
+  {
+    "id": "loops",
+    "chapter": "Chapter 3: Control Flow",
+    "title": "For & While Loops",
+    "kind": "code",
+    "explanation": "Loops let you repeat code without writing it again and again. Imagine printing numbers 1 to 100; you would not write print 100 times! A for loop goes through a sequence, like a range of numbers or a list, and runs the code once for each item. The range function creates a sequence of numbers. range of 5 gives you 0 to 4. A while loop keeps running as long as a condition is True. It is like a guard who keeps checking: while the gate is open, let people through. You must be careful with while loops: always make sure the condition will eventually become False, otherwise your program runs forever and gets stuck. Let me show you both types.",
+    "caption": "for loops go through sequences. while loops run while condition is True. Don't forget to update the loop variable!",
+    "quiz": {
+      "question": "What does range(5) produce?",
+      "options": [
+        "1 to 5",
+        "0 to 5",
+        "0 to 4",
+        "1 to 4"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# For loop with range\nfor i in range(5):\n    print(\"Count:\", i)\n\n# While loop\nn = 1\nwhile n <= 3:\n    print(\"Step\", n)\n    n += 1",
+      "narrations": [
+        "Comment: for loop with a range of numbers.",
+        "for loop: i takes values 0,1,2,3,4 from range(5). range(5) produces 5 numbers starting from zero.",
+        "Each time through the loop, this runs. i changes value on every iteration.",
+        "",
+        "Comment: while loop example.",
+        "We start with n equal to 1.",
+        "The loop checks: is n less than or equal to 3? If True, run the block. If False, stop.",
+        "Print the step number.",
+        "n += 1 means n = n + 1. This increases n each loop. Without this, n would stay 1 forever: infinite loop!"
+      ],
+      "output": [
+        "Count: 0",
+        "Count: 1",
+        "Count: 2",
+        "Count: 3",
+        "Count: 4",
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "outputExplanation": "The for loop printed Count 0 through 4. The while loop printed Step 1 through 3, then stopped because n became 4 which is not <= 3.",
+      "summary": "for loops go through sequences. while loops run while a condition is True. Both repeat code efficiently."
+    }
+  },
+  {
+    "id": "break",
+    "chapter": "Chapter 3: Control Flow",
+    "title": "Break & Continue",
+    "kind": "code",
+    "explanation": "Inside a loop you sometimes need to exit early or skip a step. Two keywords help you: break and continue. Break completely exits the loop the moment it runs: no more iterations, the program moves on past the loop. Think of it like an emergency exit. Continue is different: it skips the rest of the current iteration and immediately goes to the next one. Think of it like skipping a song you do not like but keeping the playlist going. These are powerful tools but use them carefully: too many breaks and continues can make code confusing to follow. Let me show you both in action so you can see the exact difference.",
+    "caption": "break exits the loop immediately. continue skips the current step and moves to the next iteration.",
+    "quiz": {
+      "question": "What does break do inside a loop?",
+      "options": [
+        "Skips current step",
+        "Exits the loop",
+        "Restarts the loop",
+        "Pauses the loop"
+      ],
+      "answer": 1
+    },
+    "code": {
+      "source": "# break: exit loop early\nfor i in range(10):\n    if i == 5:\n        break\n    print(i)\n\nprint(\"-- continue --\")\n# continue: skip step\nfor i in range(5):\n    if i == 2:\n        continue\n    print(i)",
+      "narrations": [
+        "Comment: break example.",
+        "Loop from 0 to 9.",
+        "When i equals 5, we trigger the break.",
+        "break exits the entire loop immediately. No more iterations run.",
+        "This print runs for every i that did NOT trigger the break, so 0,1,2,3,4.",
+        "",
+        "A divider to separate the two examples.",
+        "Comment: continue example.",
+        "New for loop from 0 to 4.",
+        "When i equals 2, we trigger continue.",
+        "Continue skips the rest of this iteration: Python jumps to the next cycle. The print below will not run when i is 2.",
+        "This prints i for all values. Since we skipped 2, the output shows 0, 1, then 3, 4."
+      ],
+      "output": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "-- continue --",
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "outputExplanation": "Break stopped the loop at 5 so only 0 to 4 printed. Continue skipped 2 so the second loop shows 0, 1, 3, 4 with 2 missing.",
+      "summary": "break exits the loop immediately. continue skips to the next iteration. Both give you fine control inside loops."
+    }
+  },
+  {
+    "id": "functions",
+    "chapter": "Chapter 4: Functions",
+    "title": "Defining Functions",
+    "kind": "code",
+    "explanation": "Functions are one of the most important concepts in all of programming. A function is a block of code you write once and reuse as many times as you want. Think of it like a recipe. You write it once, then follow it whenever needed without rewriting it. In Python, you define a function using the keyword def, which stands for define. You give it a name, then list any inputs it needs in brackets; these are called parameters. The code inside is indented. When you need the function, you call it by name. Let me walk through this step by step.",
+    "caption": "def creates a reusable function. Parameters receive values. return sends a result back to the caller.",
+    "quiz": {
+      "question": "Which keyword defines a function in Python?",
+      "options": [
+        "function",
+        "def",
+        "define",
+        "func"
+      ],
+      "answer": 1
+    },
+    "code": {
+      "source": "# Define a function using def\ndef greet(name):\n    print(\"Hello,\", name)\n\n# Function with a return value\ndef add(a, b):\n    return a + b\n\ngreet(\"Priya\")\nprint(add(10, 5))",
+      "narrations": [
+        "Comment: defining a function.",
+        "def is the keyword. greet is the name. name in brackets is a parameter. The colon is required.",
+        "The function body, indented 4 spaces. Runs when greet is called.",
+        "",
+        "Comment: a function that returns a value.",
+        "The add function takes two parameters a and b.",
+        "return sends the result back to the caller. add(10,5) computes 15 and returns it.",
+        "",
+        "Call greet with Priya as the argument. Python runs the body with name set to Priya.",
+        "Call add with 10 and 5. Returns 15 which print then displays."
+      ],
+      "output": [
+        "Hello, Priya",
+        "15"
+      ],
+      "outputExplanation": "Calling greet with Priya printed Hello Priya. Calling add with 10 and 5 computed and returned 15.",
+      "summary": "Functions make code cleaner, shorter, and reusable. The same logic written once can be called anywhere."
+    }
+  },
+  {
+    "id": "params",
+    "chapter": "Chapter 4: Functions",
+    "title": "Parameters & Return",
+    "kind": "code",
+    "explanation": "Let us go deeper into parameters and return values. Parameters can have default values: if the caller does not provide one, the default is used automatically. This makes functions flexible. A function can also return multiple values at once by separating them with commas in the return statement. Python packages them together and the caller can unpack them into separate variables. Let me show you both features now.",
+    "caption": "Default parameters work if nothing is passed. Separate multiple return values with commas.",
+    "quiz": {
+      "question": "What keyword sends a value back from a function?",
+      "options": [
+        "send",
+        "output",
+        "return",
+        "give"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# Default parameter value\ndef greet(name=\"student\"):\n    print(\"Hello,\", name)\n\ngreet()  # no argument -> uses the default\n\n# Multiple return values\ndef calculate(a, b):\n    return a + b, a - b\n\ns, d = calculate(10, 4)\nprint(\"Sum:\", s, \"Diff:\", d)",
+      "narrations": [
+        "Comment: default parameters.",
+        "name has a default of student. If greet is called with no argument, name automatically becomes student.",
+        "The function body prints Hello followed by name.",
+        "",
+        "We call greet with no argument, so the default value student is used.",
+        "",
+        "Comment: returning multiple values.",
+        "calculate takes two parameters a and b.",
+        "The return statement separates two values with a comma: sum first, then difference. Python handles multiple return values automatically.",
+        "",
+        "We call calculate with 10 and 4. The two returned values are unpacked into s and d.",
+        "We print both results with labels to confirm."
+      ],
+      "output": [
+        "Hello, student",
+        "Sum: 14 Diff: 6"
+      ],
+      "outputExplanation": "Calling greet with no argument used the default student. Calculate returned both 14 and 6, which were unpacked into separate variables.",
+      "summary": "Default parameters and multiple return values make Python functions extremely flexible and powerful."
+    }
+  },
+  {
+    "id": "scope",
+    "chapter": "Chapter 4: Functions",
+    "title": "Scope of Variables",
+    "kind": "theory",
+    "explanation": "Scope tells you where in your code a variable can be accessed. There are two types. Global scope: a variable created outside all functions is global. It can be used from anywhere in the program. Local scope: a variable created inside a function is local. It only exists while that function runs. Once the function finishes, the local variable disappears completely. You cannot access it from outside. Think of it like a house. Things in the living room are available to everyone. Things inside your private bedroom are only available in your room. Understanding scope prevents a very common error, name not defined, which usually means you tried to use a local variable outside the function where it exists.",
+    "caption": "Global variables are accessible everywhere. Local variables only exist inside the function they were created in.",
+    "quiz": {
+      "question": "A variable created inside a function is called?",
+      "options": [
+        "Global",
+        "Local",
+        "Public",
+        "Private"
+      ],
+      "answer": 1
+    },
+    "whiteboard": {
+      "title": "Variable Scope",
+      "cards": [
+        {
+          "icon": "🏠",
+          "label": "Global",
+          "desc": "Available everywhere"
+        },
+        {
+          "icon": "🚪",
+          "label": "Local",
+          "desc": "Inside function only"
+        }
+      ],
+      "lines": [
+        "==Scope== means where a variable can be accessed in your code.",
+        "",
+        "→ [[Local]]: created inside a function, only usable there",
+        "→ [[Global]]: created outside all functions, usable everywhere",
+        "",
+        "Think of it like a house: a variable inside a room exists only in that room. A variable in the hallway is available to everyone."
+      ]
+    }
+  },
+  {
+    "id": "lists",
+    "chapter": "Chapter 5: Collections",
+    "title": "Lists",
+    "kind": "code",
+    "explanation": "A list is one of the most used data structures in Python. It stores multiple values in a single variable. Instead of ten separate variables for ten fruits, you create one list. Lists are written with square brackets, items separated by commas. Each item has an index starting from zero. The first item is at index 0, the second at index 1, and so on. Negative indices let you count from the end: minus 1 is always the last item. Lists are flexible: add, remove, and loop through them easily. Let me walk through a live example.",
+    "caption": "Lists use []. Index starts at 0. -1 is the last item. append() adds. len() counts. Loop with for.",
+    "quiz": {
+      "question": "What is the index of the first item in a list?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "None"
+      ],
+      "answer": 1
+    },
+    "code": {
+      "source": "# Lists store multiple values\nfruits = [\"Apple\", \"Mango\", \"Banana\"]\n\nprint(fruits[0])   # first item\nprint(fruits[-1])  # last item\n\nfruits.append(\"Grapes\")\nprint(len(fruits))\n\nfor f in fruits:\n    print(f)",
+      "narrations": [
+        "Comment: creating a list.",
+        "A list called fruits. Square brackets define a list. Three string items separated by commas.",
+        "",
+        "Access first item using index 0. Indexing always starts at zero. fruits[0] gives Apple.",
+        "Index -1 gives the last element regardless of list size. Here it gives Banana.",
+        "",
+        "append() adds a new item to the end of the list. Now fruits has four items.",
+        "len() returns the total count. Since we added Grapes, it returns 4.",
+        "",
+        "A for loop is perfect for visiting every item in a list. Each iteration, f holds the current item.",
+        "Print each item. The loop handles all four fruits automatically."
+      ],
+      "output": [
+        "Apple",
+        "Banana",
+        "4",
+        "Apple",
+        "Mango",
+        "Banana",
+        "Grapes"
+      ],
+      "outputExplanation": "Index 0 gave Apple. Index -1 gave Banana. After appending Grapes, len returned 4. The loop printed all four fruits.",
+      "summary": "Lists use []. Index starts at 0. -1 is the last item. append() adds. len() counts. Loop with for."
+    }
+  },
+  {
+    "id": "tuples",
+    "chapter": "Chapter 5: Collections",
+    "title": "Tuples",
+    "kind": "theory",
+    "explanation": "A tuple is similar to a list: it stores multiple values in one variable. But there is one key difference. A tuple is immutable: once created, you cannot change it. You cannot add, remove, or modify any item. Tuples are written with round brackets instead of square brackets. Why use a tuple if it is less flexible? Because immutability is exactly what you want for fixed data. GPS coordinates should never accidentally change. Days of the week are always the same seven. Using a tuple for such data protects it from accidental modification. Tuples are also slightly faster than lists, which matters in large programs.",
+    "caption": "Tuples use (). They are immutable: no changes after creation. Perfect for fixed data.",
+    "quiz": {
+      "question": "Tuples are written using which brackets?",
+      "options": [
+        "[]",
+        "{}",
+        "()",
+        "<>"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "Tuples in Python",
+      "cards": [
+        {
+          "icon": "📍",
+          "label": "GPS",
+          "desc": "coords=(lat, lng)"
+        },
+        {
+          "icon": "📅",
+          "label": "Days",
+          "desc": "Fixed 7 days"
+        },
+        {
+          "icon": "🔒",
+          "label": "Safe",
+          "desc": "Cannot be changed"
+        }
+      ],
+      "lines": [
+        "A ==tuple== is like a list, but it ==cannot be changed== after creation.",
+        "",
+        "→ Written with [[()]] round brackets",
+        "→ [[Immutable]]: no add, remove, or modify",
+        "→ Great for fixed data: coordinates, days, seasons",
+        "",
+        "Use a list when data changes. Use a tuple when data is fixed!"
+      ]
+    }
+  },
+  {
+    "id": "dicts",
+    "chapter": "Chapter 5: Collections",
+    "title": "Dictionaries",
+    "kind": "code",
+    "explanation": "A dictionary stores data as key-value pairs. Think of it like a real dictionary: you look up a word (the key) and find its meaning (the value). In Python, dictionaries are written with curly brackets. Each entry has a key and a value separated by a colon, and entries are separated by commas. You access a value by using its key inside square brackets, just like indexing a list but with a key instead of a number. Dictionaries are perfect for storing related information about one thing, like a student's name, age, and grade, all in one place. You can add new pairs anytime and update existing values easily.",
+    "caption": "Dictionaries use {}. Store key:value pairs. Access with dict[key]. Add new keys anytime.",
+    "quiz": {
+      "question": "What do you use to access a value in a dictionary?",
+      "options": [
+        "The index number",
+        "The key",
+        "A loop",
+        "A function"
+      ],
+      "answer": 1
+    },
+    "code": {
+      "source": "# Dictionary of student info\nstudent = {\n    \"name\"  : \"Arjun\",\n    \"age\"   : 14,\n    \"grade\" : \"A\"\n    }\n\nprint(student[\"name\"])\nstudent[\"score\"] = 95\nprint(student)",
+      "narrations": [
+        "Comment: creating a dictionary.",
+        "We open curly brackets to start the dictionary.",
+        "name is the key, Arjun is the value. Colon separates key and value.",
+        "age key with integer value 14.",
+        "grade key with string value A.",
+        "Closing bracket.",
+        "",
+        "Access a value using its key in square brackets. student[\"name\"] gives Arjun.",
+        "Add a new key-value pair: just assign to a new key. score is now added to the dictionary.",
+        "Print the whole dictionary to see all key-value pairs including the new score."
+      ],
+      "output": [
+        "Arjun",
+        "{'name': 'Arjun', 'age': 14, 'grade': 'A', 'score': 95}"
+      ],
+      "outputExplanation": "Accessing name gave Arjun. After adding score, printing the whole dictionary showed all four key-value pairs. Notice Python prints dictionary strings with single quotes.",
+      "summary": "Dictionaries use {} and store key:value pairs. Access values with dict[key]. Add or update with assignment."
+    }
+  },
+  {
+    "id": "sets",
+    "chapter": "Chapter 5: Collections",
+    "title": "Sets",
+    "kind": "theory",
+    "explanation": "A set is a collection of unique values: no duplicates allowed. If you try to add the same item twice, Python just ignores the duplicate and keeps only one. Sets are written with curly brackets like dictionaries, but without the colon and key. Sets do not maintain order: you cannot predict what order items will appear in when you print them. They are perfect when you want to remove duplicates from a list, or when you need to quickly check if something is in a collection. Sets also support mathematical operations like union (all items from both sets), intersection (only items in both sets), and difference.",
+    "caption": "Sets use {}. They contain only unique values. No order, no duplicates. Great for membership tests.",
+    "quiz": {
+      "question": "What makes a set unique compared to a list?",
+      "options": [
+        "It is faster",
+        "It has no duplicates",
+        "It is ordered",
+        "It uses ()"
+      ],
+      "answer": 1
+    },
+    "whiteboard": {
+      "title": "Sets in Python",
+      "cards": [
+        {
+          "icon": "🎯",
+          "label": "Unique",
+          "desc": "No duplicates"
+        },
+        {
+          "icon": "🔀",
+          "label": "Unordered",
+          "desc": "No fixed order"
+        },
+        {
+          "icon": "⚡",
+          "label": "Fast",
+          "desc": "Quick lookup"
+        }
+      ],
+      "lines": [
+        "A ==set== stores unique values only: no duplicates!",
+        "",
+        "→ Written with [[{}]] curly brackets",
+        "→ No duplicates: adding same item is ignored",
+        "→ No fixed order",
+        "→ Perfect for removing duplicates from lists",
+        "",
+        "Set math: [[|]] union, [[&]] intersection, [[-]] difference"
+      ]
+    }
+  },
+  {
+    "id": "strings",
+    "chapter": "Chapter 6: Advanced",
+    "title": "String Methods",
+    "kind": "code",
+    "explanation": "Strings in Python come with powerful built-in methods: functions you can call directly on a string to process it. upper converts all letters to uppercase. lower does the opposite. strip removes spaces from the start and end, very useful when processing user input that might have accidental spaces. split breaks a string into a list using a separator. join is the opposite: it combines a list of strings into one. replace swaps out one piece of text for another. find gives you the position of a character or word in the string. And len gives you the total character count. These methods are used constantly in real programs that work with text.",
+    "caption": "String methods: strip(), upper(), lower(), split(), join(), replace(), len(). Use dot notation.",
+    "quiz": {
+      "question": "Which method removes spaces from start and end of a string?",
+      "options": [
+        "clean()",
+        "remove()",
+        "strip()",
+        "trim()"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "s = \"  Hello, India!  \"\nprint(s.strip())\nprint(s.upper())\nprint(s.lower())\n\nwords = \"apple,mango,banana\".split(\",\")\nprint(words)\n\nprint(\" - \".join(words))\nprint(len(\"Python\"))",
+      "narrations": [
+        "Create a string with extra spaces at both ends.",
+        "strip() removes leading and trailing whitespace. Very useful when reading input.",
+        "upper() converts all characters to uppercase.",
+        "lower() converts all to lowercase.",
+        "",
+        "split(\",\") breaks the string at every comma and returns a list.",
+        "Print the list to see the result.",
+        "",
+        "join combines the list items with \" - \" between each one.",
+        "len counts characters. Python has 6 characters."
+      ],
+      "output": [
+        "Hello, India!",
+        "  HELLO, INDIA!  ",
+        "  hello, india!  ",
+        "['apple', 'mango', 'banana']",
+        "apple - mango - banana",
+        "6"
+      ],
+      "outputExplanation": "strip removed the spaces. upper and lower changed the case. split gave a list of fruits. join reassembled them with dashes. len counted 6 characters in Python.",
+      "summary": "String methods transform text. Call them with dot notation. They do not modify the original; they return a new string."
+    }
+  },
+  {
+    "id": "fileio",
+    "chapter": "Chapter 6: Advanced",
+    "title": "File Handling",
+    "kind": "code",
+    "explanation": "Programs often need to save data permanently. Variables disappear when your program ends. Files survive. Python makes reading and writing files very simple. You use the open function with the filename and a mode. The mode w means write: it creates the file or overwrites it. The mode r means read. The mode a means append: it adds to the end without deleting existing content. The best practice is to use the with statement. It automatically closes the file when you are done, even if an error happens. Without with, you might forget to close the file which can cause problems. Inside the with block, you use write to save text and read or readlines to get the content back.",
+    "caption": "open() with 'w' writes, 'r' reads, 'a' appends. Always use with statement for safe auto-closing.",
+    "quiz": {
+      "question": "Which mode opens a file for reading in Python?",
+      "options": [
+        "\"w\"",
+        "\"a\"",
+        "\"r\"",
+        "\"x\""
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "# Writing to a file\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"Python is fun!\\n\")\n    f.write(\"I love coding.\\n\")\n\n# Reading from a file\nwith open(\"notes.txt\", \"r\") as f:\n    content = f.read()\n    print(content)",
+      "narrations": [
+        "Comment: writing to a file.",
+        "Open notes.txt in write mode \"w\". The with statement ensures the file is automatically closed. f is the file object.",
+        "Write first line. \\n creates a new line inside the file.",
+        "Write second line.",
+        "",
+        "Comment: reading from the file.",
+        "Open the same file in read mode \"r\".",
+        "read() returns the entire file content as one string. Store it in content.",
+        "Print the content. We will see both lines we wrote."
+      ],
+      "output": [
+        "Python is fun!",
+        "I love coding."
+      ],
+      "outputExplanation": "The program wrote two lines to notes.txt then read them back. Both lines appeared in the output exactly as written.",
+      "summary": "open() opens files. Use with for safety: it auto-closes. Modes: w=write, r=read, a=append."
+    }
+  },
+  {
+    "id": "errors",
+    "chapter": "Chapter 6: Advanced",
+    "title": "Error Handling",
+    "kind": "theory",
+    "explanation": "Errors in programs are normal, even experienced programmers encounter them. But a good program handles errors gracefully instead of crashing. Python gives you try and except for this. You put the risky code inside the try block. If an error occurs, Python jumps to the except block instead of crashing. You can catch specific types of errors: ValueError happens when you try to convert the wrong type, like int of the word hello. ZeroDivisionError happens when you divide by zero. You can also add a finally block which runs no matter what, useful for cleanup like closing files. Think of try-except like a safety net under a tightrope walker. The show goes on even if something goes wrong.",
+    "caption": "try contains risky code. except handles errors. finally always runs. Prevents program crashes.",
+    "quiz": {
+      "question": "Which block always runs in a try-except-finally?",
+      "options": [
+        "try",
+        "except",
+        "finally",
+        "all of them"
+      ],
+      "answer": 2
+    },
+    "whiteboard": {
+      "title": "Error Handling",
+      "cards": [
+        {
+          "icon": "🛡️",
+          "label": "try",
+          "desc": "Risky code"
+        },
+        {
+          "icon": "🪃",
+          "label": "except",
+          "desc": "Handle the error"
+        },
+        {
+          "icon": "🧹",
+          "label": "finally",
+          "desc": "Always runs"
+        }
+      ],
+      "lines": [
+        "==try-except== prevents your program from crashing on errors.",
+        "",
+        "→ [[try]]: put risky code here",
+        "→ [[except]]: runs if an error occurs",
+        "→ [[finally]]: always runs (cleanup)",
+        "",
+        "Common errors: ==ValueError==, ==ZeroDivisionError==, ==FileNotFoundError=="
+      ]
+    }
+  },
+  {
+    "id": "modules",
+    "chapter": "Chapter 6: Advanced",
+    "title": "Modules & Imports",
+    "kind": "code",
+    "explanation": "Python comes with a huge library of ready-made tools called modules. Instead of writing everything from scratch, you can import these modules and use their functions. The math module gives you square roots, pi, logarithms, and more. The random module lets you generate random numbers, perfect for games. The datetime module handles dates and times. The os module lets you interact with the operating system. You import a module using the import keyword. You can then call its functions with the module name, a dot, and the function name. You can also import specific functions from a module using from and import, so you do not need the module name prefix every time.",
+    "caption": "import gives access to modules. Use module.function(). Or use from module import name to skip the prefix.",
+    "quiz": {
+      "question": "Which keyword imports a module in Python?",
+      "options": [
+        "include",
+        "require",
+        "import",
+        "use"
+      ],
+      "answer": 2
+    },
+    "code": {
+      "source": "import math\nimport random\n\nprint(math.sqrt(16))\nprint(math.pi)\n\nn = random.randint(1, 10)\nprint(\"Lucky number:\", n)\n\nfrom math import factorial\nprint(factorial(5))",
+      "narrations": [
+        "Import the math module: gives access to mathematical functions.",
+        "Import the random module for random number generation.",
+        "",
+        "math.sqrt(16) computes the square root of 16 which is 4.0.",
+        "math.pi gives the value of pi, approximately 3.14159.",
+        "",
+        "random.randint(1,10) picks a random whole number between 1 and 10 inclusive.",
+        "Print the random number. It will be different each time you run the program.",
+        "",
+        "from math import factorial lets us use factorial directly without the math. prefix.",
+        "factorial(5) computes 5! = 5×4×3×2×1 = 120."
+      ],
+      "output": [
+        "4.0",
+        "3.141592653589793",
+        "Lucky number: 7   (random, yours will differ)",
+        "120"
+      ],
+      "outputExplanation": "math.sqrt gave 4.0. math.pi gave pi to 15 decimal places. A random number between 1 and 10 was picked. factorial(5) gave 120.",
+      "summary": "import gives you access to modules. Use module.function() or import specific functions with from."
+    }
+  }
+]

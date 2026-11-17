@@ -1,0 +1,195 @@
+[
+  {
+    "id": "p1",
+    "title": "Right Triangle Stars",
+    "topic_id": "loops",
+    "difficulty": "easy",
+    "description": "Write a function triangle(n) that prints a right-angled triangle of stars with n rows.\n\ntriangle(4) prints:\n*\n**\n***\n****",
+    "hints": ["Loop i from 1 to n (inclusive).", "\"*\" * 3 gives \"***\": string repetition!"],
+    "starter": "def triangle(n):\n    # print n rows; row i has i stars\n    pass\n\n\ntriangle(4)\n",
+    "tests": [
+      {"name": "n = 1", "code": "triangle(1)", "expected": "*"},
+      {"name": "n = 4", "code": "triangle(4)", "expected": "*\n**\n***\n****"},
+      {"name": "n = 6", "code": "triangle(6)", "expected": "*\n**\n***\n****\n*****\n******"}
+    ]
+  },
+  {
+    "id": "p2",
+    "title": "Inverted Triangle",
+    "topic_id": "loops",
+    "difficulty": "easy",
+    "description": "Write inverted(n) that prints an upside-down triangle.\n\ninverted(4) prints:\n****\n***\n**\n*",
+    "hints": ["range can count backwards: range(n, 0, -1)."],
+    "starter": "def inverted(n):\n    # your code here\n    pass\n\n\ninverted(4)\n",
+    "tests": [
+      {"name": "n = 4", "code": "inverted(4)", "expected": "****\n***\n**\n*"},
+      {"name": "n = 2", "code": "inverted(2)", "expected": "**\n*"}
+    ]
+  },
+  {
+    "id": "p3",
+    "title": "Pyramid Pattern",
+    "topic_id": "loops",
+    "difficulty": "medium",
+    "description": "Write pyramid(n) that prints a centered pyramid.\n\npyramid(3) prints:\n  *\n ***\n*****",
+    "hints": ["Row i needs (n - i) spaces before the stars.", "Row i has (2*i - 1) stars."],
+    "starter": "def pyramid(n):\n    # your code here\n    pass\n\n\npyramid(3)\n",
+    "tests": [
+      {"name": "n = 3", "code": "pyramid(3)", "expected": "  *\n ***\n*****"},
+      {"name": "n = 5", "code": "pyramid(5)", "expected": "    *\n   ***\n  *****\n *******\n*********"}
+    ]
+  },
+  {
+    "id": "p4",
+    "title": "Number Triangle",
+    "topic_id": "loops",
+    "difficulty": "easy",
+    "description": "Write number_triangle(n). Row i prints the numbers 1..i separated by spaces.\n\nnumber_triangle(3) prints:\n1\n1 2\n1 2 3",
+    "hints": ["Use a nested loop, or build a list of strings and \" \".join() it."],
+    "starter": "def number_triangle(n):\n    # your code here\n    pass\n\n\nnumber_triangle(3)\n",
+    "tests": [
+      {"name": "n = 3", "code": "number_triangle(3)", "expected": "1\n1 2\n1 2 3"},
+      {"name": "n = 5", "code": "number_triangle(5)", "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"}
+    ]
+  },
+  {
+    "id": "p5",
+    "title": "Diamond Pattern",
+    "topic_id": "loops",
+    "difficulty": "hard",
+    "description": "Write diamond(n) that prints a diamond whose middle row has 2*n-1 stars.\n\ndiamond(3) prints:\n  *\n ***\n*****\n ***\n  *",
+    "hints": ["It's a pyramid on top, then the same pyramid upside-down without repeating the middle row.", "Lower half: loop i from n-1 down to 1."],
+    "starter": "def diamond(n):\n    # your code here\n    pass\n\n\ndiamond(3)\n",
+    "tests": [
+      {"name": "n = 1", "code": "diamond(1)", "expected": "*"},
+      {"name": "n = 3", "code": "diamond(3)", "expected": "  *\n ***\n*****\n ***\n  *"}
+    ]
+  },
+  {
+    "id": "p6",
+    "title": "FizzBuzz",
+    "topic_id": "ifelse",
+    "difficulty": "easy",
+    "description": "Write fizzbuzz(n) that returns the FizzBuzz word for n:\n- \"FizzBuzz\" if divisible by 3 and 5\n- \"Fizz\" if divisible by 3\n- \"Buzz\" if divisible by 5\n- otherwise the number as a string",
+    "hints": ["Check the divisible-by-15 case first.", "n % 3 == 0 means n is divisible by 3."],
+    "starter": "def fizzbuzz(n):\n    # return a string\n    pass\n\n\nfor i in range(1, 16):\n    print(fizzbuzz(i))\n",
+    "tests": [
+      {"name": "3 -> Fizz", "code": "print(fizzbuzz(3))", "expected": "Fizz"},
+      {"name": "10 -> Buzz", "code": "print(fizzbuzz(10))", "expected": "Buzz"},
+      {"name": "30 -> FizzBuzz", "code": "print(fizzbuzz(30))", "expected": "FizzBuzz"},
+      {"name": "7 -> 7", "code": "print(repr(fizzbuzz(7)))", "expected": "'7'"}
+    ]
+  },
+  {
+    "id": "p7",
+    "title": "Fibonacci Series",
+    "topic_id": "loops",
+    "difficulty": "medium",
+    "description": "Write fib(n) that returns a list of the first n Fibonacci numbers.\n\nfib(7) -> [0, 1, 1, 2, 3, 5, 8]",
+    "hints": ["Start with a, b = 0, 1.", "Each step: append a, then a, b = b, a + b."],
+    "starter": "def fib(n):\n    result = []\n    # your code here\n    return result\n\n\nprint(fib(7))\n",
+    "tests": [
+      {"name": "fib(0)", "code": "print(fib(0))", "expected": "[]"},
+      {"name": "fib(1)", "code": "print(fib(1))", "expected": "[0]"},
+      {"name": "fib(10)", "code": "print(fib(10))", "expected": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]"}
+    ]
+  },
+  {
+    "id": "p8",
+    "title": "Factorial Function",
+    "topic_id": "functions",
+    "difficulty": "easy",
+    "description": "Write factorial(n) that returns n!  (n × (n-1) × ... × 1).\n\nfactorial(5) -> 120\nfactorial(0) -> 1",
+    "hints": ["Start with result = 1 and multiply in a loop from 1 to n."],
+    "starter": "def factorial(n):\n    result = 1\n    # your loop here\n    return result\n\n\nprint(factorial(5))\n",
+    "tests": [
+      {"name": "factorial(0)", "code": "print(factorial(0))", "expected": "1"},
+      {"name": "factorial(5)", "code": "print(factorial(5))", "expected": "120"},
+      {"name": "factorial(10)", "code": "print(factorial(10))", "expected": "3628800"}
+    ]
+  },
+  {
+    "id": "p9",
+    "title": "Check Prime Number",
+    "topic_id": "functions",
+    "difficulty": "medium",
+    "description": "Write is_prime(n) that returns True if n is prime, else False.\n\nis_prime(7) -> True\nis_prime(10) -> False\nis_prime(1) -> False",
+    "hints": ["Numbers below 2 are not prime.", "You only need to check divisors up to the square root of n."],
+    "starter": "def is_prime(n):\n    # your code here\n    pass\n\n\nprint(is_prime(7))\n",
+    "tests": [
+      {"name": "small numbers", "code": "print([is_prime(x) for x in [0, 1, 2, 3, 4]])", "expected": "[False, False, True, True, False]"},
+      {"name": "97 is prime", "code": "print(is_prime(97))", "expected": "True"},
+      {"name": "91 = 7 x 13", "code": "print(is_prime(91))", "expected": "False"}
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "Reverse a String",
+    "topic_id": "strings",
+    "difficulty": "easy",
+    "description": "Write reverse(s) WITHOUT using [::-1] or reversed().\n\nreverse(\"hello\") -> \"olleh\"",
+    "hints": ["Build a new string. Adding each character to the FRONT reverses the order."],
+    "starter": "def reverse(s):\n    result = \"\"\n    # your code here\n    return result\n\n\nprint(reverse(\"hello\"))\n",
+    "tests": [
+      {"name": "hello", "code": "print(reverse('hello'))", "expected": "olleh"},
+      {"name": "empty string", "code": "print(repr(reverse('')))", "expected": "''"},
+      {"name": "Python", "code": "print(reverse('Python'))", "expected": "nohtyP"}
+    ],
+    "forbidden": ["[::-1]", "reversed("]
+  },
+  {
+    "id": "p11",
+    "title": "Count Vowels",
+    "topic_id": "strings",
+    "difficulty": "easy",
+    "description": "Write count_vowels(s) that counts vowels (a, e, i, o, u, upper or lower case).\n\ncount_vowels(\"hello\") -> 2\ncount_vowels(\"AEIOU\") -> 5",
+    "hints": ["Loop over the characters and check `ch in \"aeiouAEIOU\"`."],
+    "starter": "def count_vowels(s):\n    # your code here\n    pass\n\n\nprint(count_vowels(\"hello\"))\n",
+    "tests": [
+      {"name": "hello", "code": "print(count_vowels('hello'))", "expected": "2"},
+      {"name": "uppercase", "code": "print(count_vowels('AEIOU'))", "expected": "5"},
+      {"name": "no vowels", "code": "print(count_vowels('rhythm'))", "expected": "0"}
+    ]
+  },
+  {
+    "id": "p12",
+    "title": "List Average",
+    "topic_id": "lists",
+    "difficulty": "easy",
+    "description": "Write average(numbers) that returns the average of a list. Return 0 for an empty list.\n\naverage([10, 20, 30]) -> 20.0",
+    "hints": ["sum(numbers) / len(numbers), but guard against an empty list first!"],
+    "starter": "def average(numbers):\n    # your code here\n    pass\n\n\nprint(average([10, 20, 30]))\n",
+    "tests": [
+      {"name": "[10, 20, 30]", "code": "print(average([10, 20, 30]))", "expected": "20.0"},
+      {"name": "[5, 15, 25, 35]", "code": "print(average([5, 15, 25, 35]))", "expected": "20.0"},
+      {"name": "empty list", "code": "print(average([]))", "expected": "0"}
+    ]
+  },
+  {
+    "id": "p13",
+    "title": "Word Frequency",
+    "topic_id": "dicts",
+    "difficulty": "medium",
+    "description": "Write word_count(text) that returns a dictionary mapping each lowercase word to how many times it appears.\n\nword_count(\"the cat the dog\") -> {'the': 2, 'cat': 1, 'dog': 1}",
+    "hints": ["text.lower().split() gives you the words.", "d[w] = d.get(w, 0) + 1"],
+    "starter": "def word_count(text):\n    counts = {}\n    # your code here\n    return counts\n\n\nprint(word_count(\"the cat the dog\"))\n",
+    "tests": [
+      {"name": "simple", "code": "print(word_count('the cat the dog'))", "expected": "{'the': 2, 'cat': 1, 'dog': 1}"},
+      {"name": "case-insensitive", "code": "print(word_count('Hi hi HI'))", "expected": "{'hi': 3}"}
+    ]
+  },
+  {
+    "id": "p14",
+    "title": "Safe Divide",
+    "topic_id": "errors",
+    "difficulty": "medium",
+    "description": "Write safe_divide(a, b) that returns a / b, but returns the string \"cannot divide by zero\" instead of crashing when b is 0. Use try / except.",
+    "hints": ["Catch ZeroDivisionError specifically, not every exception."],
+    "starter": "def safe_divide(a, b):\n    # use try / except here\n    pass\n\n\nprint(safe_divide(10, 2))\nprint(safe_divide(1, 0))\n",
+    "tests": [
+      {"name": "10 / 2", "code": "print(safe_divide(10, 2))", "expected": "5.0"},
+      {"name": "divide by zero", "code": "print(safe_divide(1, 0))", "expected": "cannot divide by zero"}
+    ],
+    "required": ["try", "except"]
+  }
+]

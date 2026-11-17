@@ -1,0 +1,14 @@
+**/node_modules
+**/.venv
+**/venv
+**/.env
+**/*.db
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+frontend/dist
+frontend/public/pyodide
+frontend/tsconfig.tsbuildinfo
+.git
+.github
+docs

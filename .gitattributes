@@ -1,0 +1,4 @@
+# keep shell scripts runnable on the Linux server even when pushed from Windows
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.bat text eol=crlf

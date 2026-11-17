@@ -1,0 +1,21 @@
+[project]
+name = "pytutor-ai-backend"
+version = "2.0.0"
+description = "FastAPI backend for PyTutor AI: RAG tutor, adaptive quizzes, AI code review"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]  # FastAPI's Depends() in defaults is idiomatic
+
+[tool.ruff.lint.per-file-ignores]
+"app/prompts.py" = ["E501"]  # prompts are prose
