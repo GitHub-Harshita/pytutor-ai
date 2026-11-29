@@ -74,7 +74,14 @@ class Settings(BaseSettings):
     tts_language: str = ""  # e.g. en-IN; empty lets the model follow the text (handles Hinglish)
     tts_timeout_seconds: float = 20
     tts_max_chars: int = 600  # per request; the frontend splits long answers into sentences
-    tts_cache_mb: int = 64
+    tts_cache_mb: int = 64  # in memory
+    # Clips are also saved on disk, so they survive restarts. Empty = /data/tts-cache when the
+    # server has a /data folder (Docker/AWS), else ./tts-cache.
+    tts_cache_dir: str = ""
+    # Pre-generate the voice for every lesson in the background, gently (one clip every
+    # TTS_WARMUP_INTERVAL seconds) so the free quota is shared with real students.
+    tts_warmup: bool = True
+    tts_warmup_interval: float = 20
     tts_rate_limit_per_minute: int = 40
 
     # --- RAG ---

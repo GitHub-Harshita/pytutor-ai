@@ -14,9 +14,12 @@ import asyncio
 import hashlib
 import io
 import logging
+import os
 import re
+import tempfile
 import wave
 from collections import OrderedDict
+from pathlib import Path
 
 from app.core.config import get_settings
 
@@ -84,6 +87,52 @@ def clear_cache() -> None:
     global _cache_bytes
     _cache.clear()
     _cache_bytes = 0
+
+
+# ---------- disk cache (survives restarts) ----------
+def cache_dir() -> Path | None:
+    s = get_settings().tts_cache_dir
+    if s:
+        path = Path(s)
+    elif Path("/data").is_dir() and os.access("/data", os.W_OK):
+        path = Path("/data/tts-cache")
+    else:
+        path = Path("tts-cache")
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+    except OSError:
+        return None
+
+
+def _disk_get(key: str) -> bytes | None:
+    d = cache_dir()
+    f = d / f"{key}.wav" if d else None
+    try:
+        return f.read_bytes() if f and f.is_file() else None
+    except OSError:
+        return None
+
+
+def _disk_put(key: str, data: bytes) -> None:
+    d = cache_dir()
+    if not d:
+        return
+    try:
+        fd, tmp = tempfile.mkstemp(dir=d, suffix=".part")
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        os.replace(tmp, d / f"{key}.wav")  # atomic: never a half-written clip
+    except OSError as e:
+        log.warning("couldn't save voice clip", extra={"fields": {"error": str(e)}})
+
+
+def is_cached(text: str, voice: str | None = None) -> bool:
+    key = _key(text, voice if voice in VOICES else default_voice())
+    if key in _cache:
+        return True
+    d = cache_dir()
+    return bool(d and (d / f"{key}.wav").is_file())
 
 
 # ---------- audio helpers ----------
@@ -183,6 +232,9 @@ async def synthesize(text: str, voice: str | None = None) -> bytes:
         if key in _cache:
             _cache.move_to_end(key)
             return _cache[key]
+        if (saved := _disk_get(key)) is not None:
+            _cache_put(key, saved)
+            return saved
         fut = _inflight.get(key)
         owner = fut is None
         if owner:
@@ -202,5 +254,61 @@ async def synthesize(text: str, voice: str | None = None) -> bytes:
             _inflight.pop(key, None)
     async with _lock:
         _cache_put(key, data)
+    _disk_put(key, data)
     fut.set_result(data)
     return data
+
+
+# ---------- pre-generating the lessons' voice ----------
+def lesson_phrases() -> list[str]:
+    """Everything the app says from fixed content, most useful first (keep in step with the frontend)."""
+    from app.content import loader
+
+    lessons = loader.lessons()
+    texts = ["Hi! My name is Miss Aanya, your Python teacher. How may I help you today?"]
+    texts += [lesson["explanation"] for lesson in lessons]
+    for lesson in lessons:
+        code = lesson.get("code") or {}
+        texts += [n for n in code.get("narrations", []) if n.strip()]
+        if code.get("outputExplanation"):
+            texts.append(code["outputExplanation"])
+    texts += ["Bilkul sahi!", "Correct, well done!", "Shabaash! That's right.", "Perfect answer!"]
+    texts += [f"Shabaash! You solved {p['title']}." for p in loader.practice()]
+    texts += [
+        "Hi! I'm Ms. Aanya. Chaliye, aaj hum Python mein loops seekhte hain. It's going to be fun!",
+        "This is how fast I will speak.",
+    ]
+    return list(dict.fromkeys(texts))
+
+
+warm_progress = {"done": 0, "total": 0, "state": "idle"}
+
+
+async def warm_lessons() -> None:
+    """Fill the disk cache with every lesson clip, slowly. Safe to stop and restart at any time."""
+    from app.services.speech_text import clips_for
+
+    s = get_settings()
+    clips = list(dict.fromkeys(c for t in lesson_phrases() for c in clips_for(t)))
+    warm_progress.update(total=len(clips), done=sum(is_cached(c) for c in clips), state="running")
+    log.info("voice warm-up", extra={"fields": {"clips": len(clips), "already_saved": warm_progress["done"]}})
+    for clip in clips:
+        if is_cached(clip):
+            continue
+        while True:
+            try:
+                await synthesize(clip)
+                warm_progress["done"] += 1
+                break
+            except TTSUnavailable:
+                warm_progress["state"] = "off"
+                return
+            except TTSError as e:
+                # quota or a busy model: come back later instead of hammering it
+                wait = 900 if e.status == 429 else 120
+                warm_progress["state"] = f"paused ({e.status}), retrying in {wait // 60} min"
+                await asyncio.sleep(wait)
+                warm_progress["state"] = "running"
+        await asyncio.sleep(s.tts_warmup_interval)
+    warm_progress["state"] = "done"
+    log.info("voice warm-up finished", extra={"fields": {"clips": len(clips)}})

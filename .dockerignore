@@ -12,3 +12,4 @@ frontend/tsconfig.tsbuildinfo
 .git
 .github
 docs
+**/tts-cache

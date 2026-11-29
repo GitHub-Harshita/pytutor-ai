@@ -25,11 +25,18 @@ class VoiceOut(BaseModel):
     character: str
 
 
+class WarmOut(BaseModel):
+    done: int
+    total: int
+    state: str
+
+
 class TTSStatusOut(BaseModel):
     available: bool
     model: str | None
     default_voice: str
     voices: list[VoiceOut]
+    lessons_ready: WarmOut
 
 
 @lru_cache
@@ -46,6 +53,7 @@ def status():
         model=get_settings().tts_model if ok else None,
         default_voice=tts.default_voice(),
         voices=[VoiceOut(name=n, character=c) for n, c in tts.VOICES.items()],
+        lessons_ready=WarmOut(**tts.warm_progress),
     )
 
 

@@ -40,3 +40,13 @@ def parse_sse(text: str) -> list[tuple[str, dict]]:
         lines = dict(line.split(": ", 1) for line in block.splitlines() if ": " in line)
         events.append((lines["event"], json.loads(lines["data"])))
     return events
+
+
+@pytest.fixture(autouse=True)
+def _isolated_voice_cache(monkeypatch, tmp_path):
+    """Each test gets its own empty voice-clip folder (never the real ./tts-cache)."""
+    from app.services import tts
+
+    monkeypatch.setattr(tts, "cache_dir", lambda: tmp_path / "tts-cache")
+    (tmp_path / "tts-cache").mkdir()
+    tts.clear_cache()

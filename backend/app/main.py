@@ -1,5 +1,6 @@
 """FastAPI application entrypoint."""
 
+import asyncio
 import logging
 import time
 import uuid
@@ -19,6 +20,7 @@ from app.models import KnowledgeChunk
 from app.rag.ingest import ingest
 from app.routers import auth, chat, lessons, practice, progress, quiz, tts
 from app.schemas import HealthOut
+from app.services import tts as voice
 
 settings = get_settings()
 setup_logging(settings.log_level)
@@ -36,7 +38,12 @@ async def lifespan(_: FastAPI):
                     log.info("built knowledge base on startup", extra={"fields": {"chunks": n}})
         except LLMError as e:  # missing key etc.: app still serves lessons, AI endpoints return 503
             log.warning("skipping knowledge-base ingest", extra={"fields": {"error": str(e)}})
+    warm = None
+    if settings.tts_warmup and voice.available():
+        warm = asyncio.create_task(voice.warm_lessons())  # lesson voice, in the background
     yield
+    if warm:
+        warm.cancel()
 
 
 app = FastAPI(

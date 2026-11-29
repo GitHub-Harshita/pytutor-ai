@@ -21,3 +21,6 @@ frontend/public/pyodide/
 .DS_Store
 .vscode/
 .idea/
+
+# generated voice clips
+tts-cache/

@@ -1,0 +1,1099 @@
+[
+ {
+  "text": "Hi! My name is Miss Aanya, your Python teacher. How may I help you today?",
+  "clips": [
+   "Hi! My name is Miss Aanya, your Python teacher. How may I help you today?"
+  ]
+ },
+ {
+  "text": "Python is one of the most popular programming languages in the world, and here is the best part: it reads almost like plain English! Imagine you want to tell a computer to print your name. In Python you just write: print and then your name in quotes. That is it! No complicated symbols or long setup. Python was created by Guido van Rossum in 1991 and was named after the famous British comedy show Monty Python, not the snake! Today Python is used by companies like Google, Netflix, ISRO, and even hospitals. Scientists use it for research. Teachers use it for education. You will find Python everywhere. And because it is so beginner-friendly, it is the perfect first language for you to learn.",
+  "clips": [
+   "Python is one of the most popular programming languages in the world,",
+   "and here is the best part: it reads almost like plain English!",
+   "Imagine you want to tell a computer to print your name. In Python you just write: print and then your name in quotes. That is it! No complicated symbols or long setup.",
+   "Python was created by Guido van Rossum in 1991 and was named after the famous British comedy show Monty Python, not the snake! Today Python is used by companies like Google, Netflix, ISRO, and even hospitals.",
+   "Scientists use it for research. Teachers use it for education. You will find Python everywhere. And because it is so beginner-friendly, it is the perfect first language for you to learn."
+  ]
+ },
+ {
+  "text": "Setting up Python on your computer is easier than you might think. First go to python.org, that is the official website, and click the big yellow Download button. Python is completely free. Once the file downloads, run it like any other program. On Windows there is one very important step: make sure you tick the checkbox that says Add Python to PATH before clicking Install. This lets your computer find Python from anywhere. On a Mac or Linux computer, Python is often already installed. After installing, you can test it by opening a terminal or command prompt and typing python with two dashes version. If Python replies with a version number like 3.11, you are all set and ready to write your first program!",
+  "clips": [
+   "Setting up Python on your computer is easier than you might think.",
+   "First go to python.org, that is the official website, and click the big yellow Download button. Python is completely free. Once the file downloads, run it like any other program.",
+   "On Windows there is one very important step: make sure you tick the checkbox that says Add Python to PATH before clicking Install. This lets your computer find Python from anywhere.",
+   "On a Mac or Linux computer, Python is often already installed. After installing, you can test it by opening a terminal or command prompt and typing python with two dashes version.",
+   "If Python replies with a version number like 3.11, you are all set and ready to write your first program!"
+  ]
+ },
+ {
+  "text": "Every programmer in the world starts with Hello World. It is a tradition that goes back to the 1970s. Writing Hello World means you are telling the computer to display that message on the screen. In Python this is incredibly simple. You just write the word print, then open a bracket, then write your message inside quote marks, then close the bracket. Python will display whatever you put inside those quotes. You can change it to say Hello Arjun or Namaste India or anything you like. The print function is your way of talking to the world: whatever you give it, it shows on screen.",
+  "clips": [
+   "Every programmer in the world starts with Hello World.",
+   "It is a tradition that goes back to the 1970s. Writing Hello World means you are telling the computer to display that message on the screen. In Python this is incredibly simple.",
+   "You just write the word print, then open a bracket, then write your message inside quote marks, then close the bracket. Python will display whatever you put inside those quotes.",
+   "You can change it to say Hello Arjun or Namaste India or anything you like. The print function is your way of talking to the world: whatever you give it, it shows on screen."
+  ]
+ },
+ {
+  "text": "As your programs get longer, they can become hard to understand, even for you! This is where comments come in. A comment is a line that Python completely ignores when running your code. It is purely for humans to read. In Python you start a comment with the hash symbol. Everything after the hash on that line is a comment. You can use comments to explain what your code does, leave notes for yourself, or temporarily disable a line without deleting it. Good programmers use comments generously. When you come back to your own code a week later, comments help you remember what you were thinking. Think of them as little sticky notes inside your code.",
+  "clips": [
+   "As your programs get longer, they can become hard to understand, even for you!",
+   "This is where comments come in. A comment is a line that Python completely ignores when running your code. It is purely for humans to read. In Python you start a comment with the hash symbol.",
+   "Everything after the hash on that line is a comment. You can use comments to explain what your code does, leave notes for yourself, or temporarily disable a line without deleting it.",
+   "Good programmers use comments generously. When you come back to your own code a week later, comments help you remember what you were thinking. Think of them as little sticky notes inside your code."
+  ]
+ },
+ {
+  "text": "In Python, every piece of data has a type. Think of it like containers in a kitchen. You would not put water in a paper bag, or store flour in a glass. Different data needs different types of containers. The main data types in Python are: int for whole numbers like your age or score; int is short for integer. float for decimal numbers like your height or temperature; float means numbers that float around the decimal point. str for text; str is short for string, like a string of characters. And bool for True or False values; bool is short for boolean, used for yes or no decisions. Python is smart enough to figure out the type automatically when you create a variable. You can check the type of anything using the built-in type function.",
+  "clips": [
+   "In Python, every piece of data has a type. Think of it like containers in a kitchen.",
+   "You would not put water in a paper bag, or store flour in a glass. Different data needs different types of containers.",
+   "The main data types in Python are: int for whole numbers like your age or score; int is short for integer.",
+   "float for decimal numbers like your height or temperature; float means numbers that float around the decimal point. str for text; str is short for string, like a string of characters.",
+   "And bool for True or False values; bool is short for boolean, used for yes or no decisions. Python is smart enough to figure out the type automatically when you create a variable.",
+   "You can check the type of anything using the built-in type function."
+  ]
+ },
+ {
+  "text": "A variable is like a labelled box where you store data. Imagine you have a box labelled score. You put the number 95 inside it. Later you can open that box and use the number, or change it to 98. In Python, creating a variable is simple: you just write the name, an equals sign, and the value. There are no special keywords needed unlike some other languages. Variable names can have letters, numbers, and underscores but must start with a letter. Python is case-sensitive, so Score and score are two different variables. Choose clear, meaningful names. A variable named student_age is much better than just x.",
+  "clips": [
+   "A variable is like a labelled box where you store data.",
+   "Imagine you have a box labelled score. You put the number 95 inside it. Later you can open that box and use the number, or change it to 98.",
+   "In Python, creating a variable is simple: you just write the name, an equals sign, and the value. There are no special keywords needed unlike some other languages.",
+   "Variable names can have letters, numbers, and underscores but must start with a letter. Python is case-sensitive, so Score and score are two different variables. Choose clear, meaningful names.",
+   "A variable named studentage is much better than just x."
+  ]
+ },
+ {
+  "text": "So far our programs have had fixed data. But real programs need to respond to what the user types! That is what the input function is for. When Python runs input, it pauses the program, shows a message to the user, and waits for them to type something and press Enter. Whatever they type comes back as a string. This is very important: input always returns text, even if the user types a number. So if you need to do math with the input, you must convert it first. Use int to convert to a whole number, or float to convert to a decimal. This is called type conversion or casting. Let me show you how it works step by step.",
+  "clips": [
+   "So far our programs have had fixed data.",
+   "But real programs need to respond to what the user types! That is what the input function is for.",
+   "When Python runs input, it pauses the program, shows a message to the user, and waits for them to type something and press Enter. Whatever they type comes back as a string.",
+   "This is very important: input always returns text, even if the user types a number. So if you need to do math with the input, you must convert it first.",
+   "Use int to convert to a whole number, or float to convert to a decimal. This is called type conversion or casting. Let me show you how it works step by step."
+  ]
+ },
+ {
+  "text": "Operators are symbols that perform operations on values. Think of them as the action words in a math sentence. Python has arithmetic operators for calculations: plus for addition, minus for subtraction, star for multiplication, slash for division. There is also double star for power, so 2 to the power 3 gives 8. And double slash for floor division which rounds down. The percent sign gives you the remainder after division; this is called the modulo operator and it is very useful in programming. Comparison operators compare two values and give True or False. These include double equals for is equal to, exclamation equals for not equal, greater than, less than, and their or-equal versions.",
+  "clips": [
+   "Operators are symbols that perform operations on values.",
+   "Think of them as the action words in a math sentence. Python has arithmetic operators for calculations: plus for addition, minus for subtraction, star for multiplication, slash for division.",
+   "There is also double star for power, so 2 to the power 3 gives 8. And double slash for floor division which rounds down.",
+   "The percent sign gives you the remainder after division; this is called the modulo operator and it is very useful in programming. Comparison operators compare two values and give True or False.",
+   "These include double equals for is equal to, exclamation equals for not equal, greater than, less than, and their or-equal versions."
+  ]
+ },
+ {
+  "text": "Conditions let your program make decisions. This is what makes programs feel intelligent. Imagine a security guard at the door: if you are above 18 you can enter, else you cannot. In Python, we write this using the if keyword followed by a condition. If the condition is True, the indented block of code runs. If it is False, Python skips it. You can add an else block for the alternative action. You can also check multiple conditions with elif, which is short for else if. The key thing to remember is that Python uses indentation, 4 spaces, to define which code belongs inside the if block. This is different from most other languages that use curly brackets.",
+  "clips": [
+   "Conditions let your program make decisions. This is what makes programs feel intelligent.",
+   "Imagine a security guard at the door: if you are above 18 you can enter, else you cannot. In Python, we write this using the if keyword followed by a condition. If the condition is True, the indented block of code runs.",
+   "If it is False, Python skips it. You can add an else block for the alternative action. You can also check multiple conditions with elif, which is short for else if.",
+   "The key thing to remember is that Python uses indentation, 4 spaces, to define which code belongs inside the if block. This is different from most other languages that use curly brackets."
+  ]
+ },
+ {
+  "text": "Loops let you repeat code without writing it again and again. Imagine printing numbers 1 to 100; you would not write print 100 times! A for loop goes through a sequence, like a range of numbers or a list, and runs the code once for each item. The range function creates a sequence of numbers. range of 5 gives you 0 to 4. A while loop keeps running as long as a condition is True. It is like a guard who keeps checking: while the gate is open, let people through. You must be careful with while loops: always make sure the condition will eventually become False, otherwise your program runs forever and gets stuck. Let me show you both types.",
+  "clips": [
+   "Loops let you repeat code without writing it again and again.",
+   "Imagine printing numbers 1 to 100; you would not write print 100 times! A for loop goes through a sequence, like a range of numbers or a list, and runs the code once for each item.",
+   "The range function creates a sequence of numbers. range of 5 gives you 0 to 4. A while loop keeps running as long as a condition is True. It is like a guard who keeps checking: while the gate is open, let people through.",
+   "You must be careful with while loops: always make sure the condition will eventually become False, otherwise your program runs forever and gets stuck. Let me show you both types."
+  ]
+ },
+ {
+  "text": "Inside a loop you sometimes need to exit early or skip a step. Two keywords help you: break and continue. Break completely exits the loop the moment it runs: no more iterations, the program moves on past the loop. Think of it like an emergency exit. Continue is different: it skips the rest of the current iteration and immediately goes to the next one. Think of it like skipping a song you do not like but keeping the playlist going. These are powerful tools but use them carefully: too many breaks and continues can make code confusing to follow. Let me show you both in action so you can see the exact difference.",
+  "clips": [
+   "Inside a loop you sometimes need to exit early or skip a step.",
+   "Two keywords help you: break and continue. Break completely exits the loop the moment it runs: no more iterations, the program moves on past the loop. Think of it like an emergency exit.",
+   "Continue is different: it skips the rest of the current iteration and immediately goes to the next one. Think of it like skipping a song you do not like but keeping the playlist going.",
+   "These are powerful tools but use them carefully: too many breaks and continues can make code confusing to follow. Let me show you both in action so you can see the exact difference."
+  ]
+ },
+ {
+  "text": "Functions are one of the most important concepts in all of programming. A function is a block of code you write once and reuse as many times as you want. Think of it like a recipe. You write it once, then follow it whenever needed without rewriting it. In Python, you define a function using the keyword def, which stands for define. You give it a name, then list any inputs it needs in brackets; these are called parameters. The code inside is indented. When you need the function, you call it by name. Let me walk through this step by step.",
+  "clips": [
+   "Functions are one of the most important concepts in all of programming.",
+   "A function is a block of code you write once and reuse as many times as you want. Think of it like a recipe. You write it once, then follow it whenever needed without rewriting it.",
+   "In Python, you define a function using the keyword def, which stands for define. You give it a name, then list any inputs it needs in brackets; these are called parameters. The code inside is indented.",
+   "When you need the function, you call it by name. Let me walk through this step by step."
+  ]
+ },
+ {
+  "text": "Let us go deeper into parameters and return values. Parameters can have default values: if the caller does not provide one, the default is used automatically. This makes functions flexible. A function can also return multiple values at once by separating them with commas in the return statement. Python packages them together and the caller can unpack them into separate variables. Let me show you both features now.",
+  "clips": [
+   "Let us go deeper into parameters and return values.",
+   "Parameters can have default values: if the caller does not provide one, the default is used automatically. This makes functions flexible.",
+   "A function can also return multiple values at once by separating them with commas in the return statement. Python packages them together and the caller can unpack them into separate variables.",
+   "Let me show you both features now."
+  ]
+ },
+ {
+  "text": "Scope tells you where in your code a variable can be accessed. There are two types. Global scope: a variable created outside all functions is global. It can be used from anywhere in the program. Local scope: a variable created inside a function is local. It only exists while that function runs. Once the function finishes, the local variable disappears completely. You cannot access it from outside. Think of it like a house. Things in the living room are available to everyone. Things inside your private bedroom are only available in your room. Understanding scope prevents a very common error, name not defined, which usually means you tried to use a local variable outside the function where it exists.",
+  "clips": [
+   "Scope tells you where in your code a variable can be accessed. There are two types.",
+   "Global scope: a variable created outside all functions is global. It can be used from anywhere in the program. Local scope: a variable created inside a function is local. It only exists while that function runs.",
+   "Once the function finishes, the local variable disappears completely. You cannot access it from outside. Think of it like a house. Things in the living room are available to everyone.",
+   "Things inside your private bedroom are only available in your room.",
+   "Understanding scope prevents a very common error, name not defined, which usually means you tried to use a local variable outside the function where it exists."
+  ]
+ },
+ {
+  "text": "A list is one of the most used data structures in Python. It stores multiple values in a single variable. Instead of ten separate variables for ten fruits, you create one list. Lists are written with square brackets, items separated by commas. Each item has an index starting from zero. The first item is at index 0, the second at index 1, and so on. Negative indices let you count from the end: minus 1 is always the last item. Lists are flexible: add, remove, and loop through them easily. Let me walk through a live example.",
+  "clips": [
+   "A list is one of the most used data structures in Python.",
+   "It stores multiple values in a single variable. Instead of ten separate variables for ten fruits, you create one list. Lists are written with square brackets, items separated by commas.",
+   "Each item has an index starting from zero. The first item is at index 0, the second at index 1, and so on. Negative indices let you count from the end: minus 1 is always the last item.",
+   "Lists are flexible: add, remove, and loop through them easily. Let me walk through a live example."
+  ]
+ },
+ {
+  "text": "A tuple is similar to a list: it stores multiple values in one variable. But there is one key difference. A tuple is immutable: once created, you cannot change it. You cannot add, remove, or modify any item. Tuples are written with round brackets instead of square brackets. Why use a tuple if it is less flexible? Because immutability is exactly what you want for fixed data. GPS coordinates should never accidentally change. Days of the week are always the same seven. Using a tuple for such data protects it from accidental modification. Tuples are also slightly faster than lists, which matters in large programs.",
+  "clips": [
+   "A tuple is similar to a list: it stores multiple values in one variable.",
+   "But there is one key difference. A tuple is immutable: once created, you cannot change it. You cannot add, remove, or modify any item. Tuples are written with round brackets instead of square brackets.",
+   "Why use a tuple if it is less flexible? Because immutability is exactly what you want for fixed data. GPS coordinates should never accidentally change. Days of the week are always the same seven.",
+   "Using a tuple for such data protects it from accidental modification. Tuples are also slightly faster than lists, which matters in large programs."
+  ]
+ },
+ {
+  "text": "A dictionary stores data as key-value pairs. Think of it like a real dictionary: you look up a word (the key) and find its meaning (the value). In Python, dictionaries are written with curly brackets. Each entry has a key and a value separated by a colon, and entries are separated by commas. You access a value by using its key inside square brackets, just like indexing a list but with a key instead of a number. Dictionaries are perfect for storing related information about one thing, like a student's name, age, and grade, all in one place. You can add new pairs anytime and update existing values easily.",
+  "clips": [
+   "A dictionary stores data as key-value pairs.",
+   "Think of it like a real dictionary: you look up a word (the key) and find its meaning (the value). In Python, dictionaries are written with curly brackets.",
+   "Each entry has a key and a value separated by a colon, and entries are separated by commas. You access a value by using its key inside square brackets, just like indexing a list but with a key instead of a number.",
+   "Dictionaries are perfect for storing related information about one thing, like a student's name, age, and grade, all in one place. You can add new pairs anytime and update existing values easily."
+  ]
+ },
+ {
+  "text": "A set is a collection of unique values: no duplicates allowed. If you try to add the same item twice, Python just ignores the duplicate and keeps only one. Sets are written with curly brackets like dictionaries, but without the colon and key. Sets do not maintain order: you cannot predict what order items will appear in when you print them. They are perfect when you want to remove duplicates from a list, or when you need to quickly check if something is in a collection. Sets also support mathematical operations like union (all items from both sets), intersection (only items in both sets), and difference.",
+  "clips": [
+   "A set is a collection of unique values: no duplicates allowed.",
+   "If you try to add the same item twice, Python just ignores the duplicate and keeps only one. Sets are written with curly brackets like dictionaries, but without the colon and key.",
+   "Sets do not maintain order: you cannot predict what order items will appear in when you print them.",
+   "They are perfect when you want to remove duplicates from a list, or when you need to quickly check if something is in a collection.",
+   "Sets also support mathematical operations like union (all items from both sets), intersection (only items in both sets), and difference."
+  ]
+ },
+ {
+  "text": "Strings in Python come with powerful built-in methods: functions you can call directly on a string to process it. upper converts all letters to uppercase. lower does the opposite. strip removes spaces from the start and end, very useful when processing user input that might have accidental spaces. split breaks a string into a list using a separator. join is the opposite: it combines a list of strings into one. replace swaps out one piece of text for another. find gives you the position of a character or word in the string. And len gives you the total character count. These methods are used constantly in real programs that work with text.",
+  "clips": [
+   "Strings in Python come with powerful built-in methods:",
+   "functions you can call directly on a string to process it.",
+   "upper converts all letters to uppercase. lower does the opposite. strip removes spaces from the start and end, very useful when processing user input that might have accidental spaces.",
+   "split breaks a string into a list using a separator. join is the opposite: it combines a list of strings into one. replace swaps out one piece of text for another.",
+   "find gives you the position of a character or word in the string. And len gives you the total character count. These methods are used constantly in real programs that work with text."
+  ]
+ },
+ {
+  "text": "Programs often need to save data permanently. Variables disappear when your program ends. Files survive. Python makes reading and writing files very simple. You use the open function with the filename and a mode. The mode w means write: it creates the file or overwrites it. The mode r means read. The mode a means append: it adds to the end without deleting existing content. The best practice is to use the with statement. It automatically closes the file when you are done, even if an error happens. Without with, you might forget to close the file which can cause problems. Inside the with block, you use write to save text and read or readlines to get the content back.",
+  "clips": [
+   "Programs often need to save data permanently. Variables disappear when your program ends.",
+   "Files survive. Python makes reading and writing files very simple. You use the open function with the filename and a mode. The mode w means write: it creates the file or overwrites it. The mode r means read.",
+   "The mode a means append: it adds to the end without deleting existing content. The best practice is to use the with statement. It automatically closes the file when you are done, even if an error happens.",
+   "Without with, you might forget to close the file which can cause problems. Inside the with block, you use write to save text and read or readlines to get the content back."
+  ]
+ },
+ {
+  "text": "Errors in programs are normal, even experienced programmers encounter them. But a good program handles errors gracefully instead of crashing. Python gives you try and except for this. You put the risky code inside the try block. If an error occurs, Python jumps to the except block instead of crashing. You can catch specific types of errors: ValueError happens when you try to convert the wrong type, like int of the word hello. ZeroDivisionError happens when you divide by zero. You can also add a finally block which runs no matter what, useful for cleanup like closing files. Think of try-except like a safety net under a tightrope walker. The show goes on even if something goes wrong.",
+  "clips": [
+   "Errors in programs are normal, even experienced programmers encounter them.",
+   "But a good program handles errors gracefully instead of crashing. Python gives you try and except for this. You put the risky code inside the try block.",
+   "If an error occurs, Python jumps to the except block instead of crashing. You can catch specific types of errors: ValueError happens when you try to convert the wrong type, like int of the word hello.",
+   "ZeroDivisionError happens when you divide by zero. You can also add a finally block which runs no matter what, useful for cleanup like closing files. Think of try-except like a safety net under a tightrope walker.",
+   "The show goes on even if something goes wrong."
+  ]
+ },
+ {
+  "text": "Python comes with a huge library of ready-made tools called modules. Instead of writing everything from scratch, you can import these modules and use their functions. The math module gives you square roots, pi, logarithms, and more. The random module lets you generate random numbers, perfect for games. The datetime module handles dates and times. The os module lets you interact with the operating system. You import a module using the import keyword. You can then call its functions with the module name, a dot, and the function name. You can also import specific functions from a module using from and import, so you do not need the module name prefix every time.",
+  "clips": [
+   "Python comes with a huge library of ready-made tools called modules.",
+   "Instead of writing everything from scratch, you can import these modules and use their functions. The math module gives you square roots, pi, logarithms, and more.",
+   "The random module lets you generate random numbers, perfect for games. The datetime module handles dates and times. The os module lets you interact with the operating system. You import a module using the import keyword.",
+   "You can then call its functions with the module name, a dot, and the function name. You can also import specific functions from a module using from and import, so you do not need the module name prefix every time."
+  ]
+ },
+ {
+  "text": "This is a comment: Python ignores it. Comments are notes for humans reading the code.",
+  "clips": [
+   "This is a comment: Python ignores it. Comments are notes for humans reading the code."
+  ]
+ },
+ {
+  "text": "print is a built-in function. Brackets hold what you want to show. The message inside quotes is called a string.",
+  "clips": [
+   "print is a built-in function. Brackets hold what you want to show.",
+   "The message inside quotes is called a string."
+  ]
+ },
+ {
+  "text": "Another comment introducing the next example.",
+  "clips": [
+   "Another comment introducing the next example."
+  ]
+ },
+ {
+  "text": "You can print any text you like inside the quotes. Try changing this to your name!",
+  "clips": [
+   "You can print any text you like inside the quotes. Try changing this to your name!"
+  ]
+ },
+ {
+  "text": "Comments can appear anywhere.",
+  "clips": [
+   "Comments can appear anywhere."
+  ]
+ },
+ {
+  "text": "You can print numbers directly, no quotes needed.",
+  "clips": [
+   "You can print numbers directly, no quotes needed."
+  ]
+ },
+ {
+  "text": "Python can do arithmetic too. This prints 15.",
+  "clips": [
+   "Python can do arithmetic too. This prints 15."
+  ]
+ },
+ {
+  "text": "Each print statement shows one line. Strings print as-is, and Python calculated 10+5 to give 15.",
+  "clips": [
+   "Each print statement shows one line.",
+   "Strings print as-is, and Python calculated 10+5 to give 15."
+  ]
+ },
+ {
+  "text": "Comment: we are about to create some variables.",
+  "clips": [
+   "Comment: we are about to create some variables."
+  ]
+ },
+ {
+  "text": "name stores a string: the text Priya. Quotes are required around text values.",
+  "clips": [
+   "name stores a string: the text Priya. Quotes are required around text values."
+  ]
+ },
+ {
+  "text": "age stores an integer: the whole number 14. No quotes needed for numbers.",
+  "clips": [
+   "age stores an integer: the whole number 14. No quotes needed for numbers."
+  ]
+ },
+ {
+  "text": "score stores a float: a decimal number 95.5.",
+  "clips": [
+   "score stores a float: a decimal number 95.5."
+  ]
+ },
+ {
+  "text": "passed stores a boolean: True means yes, she passed.",
+  "clips": [
+   "passed stores a boolean: True means yes, she passed."
+  ]
+ },
+ {
+  "text": "We print multiple things separated by commas. Python adds a space between them automatically.",
+  "clips": [
+   "We print multiple things separated by commas.",
+   "Python adds a space between them automatically."
+  ]
+ },
+ {
+  "text": "Variables can be reassigned at any time. The old value is replaced by the new one.",
+  "clips": [
+   "Variables can be reassigned at any time. The old value is replaced by the new one."
+  ]
+ },
+ {
+  "text": "score is reassigned to 98. The old value 95.5 is gone.",
+  "clips": [
+   "score is reassigned to 98. The old value 95.5 is gone."
+  ]
+ },
+ {
+  "text": "We print the new value to confirm the update worked.",
+  "clips": [
+   "We print the new value to confirm the update worked."
+  ]
+ },
+ {
+  "text": "The print with multiple values joined them with spaces. Then score was updated and the new value printed.",
+  "clips": [
+   "The print with multiple values joined them with spaces.",
+   "Then score was updated and the new value printed."
+  ]
+ },
+ {
+  "text": "Comment: we are asking for user input.",
+  "clips": [
+   "Comment: we are asking for user input."
+  ]
+ },
+ {
+  "text": "input() shows the message as a prompt. Python waits for the user to type their name and press Enter. The typed text goes into name.",
+  "clips": [
+   "input() shows the message as a prompt.",
+   "Python waits for the user to type their name and press Enter. The typed text goes into name."
+  ]
+ },
+ {
+  "text": "We greet the user by name using print.",
+  "clips": [
+   "We greet the user by name using print."
+  ]
+ },
+ {
+  "text": "Comment: we need a number for math, so we must convert the input.",
+  "clips": [
+   "Comment: we need a number for math, so we must convert the input."
+  ]
+ },
+ {
+  "text": "We store the raw input text in age_text. Remember it is a string even if they type a number.",
+  "clips": [
+   "We store the raw input text in agetext.",
+   "Remember it is a string even if they type a number."
+  ]
+ },
+ {
+  "text": "int() converts the string to an integer. Now age holds the numeric value.",
+  "clips": [
+   "int() converts the string to an integer. Now age holds the numeric value."
+  ]
+ },
+ {
+  "text": "We add 5 to age; this works because age is now an integer. Python calculates and prints the result.",
+  "clips": [
+   "We add 5 to age; this works because age is now an integer.",
+   "Python calculates and prints the result."
+  ]
+ },
+ {
+  "text": "The program greeted the user by name. After converting the age string to int, it calculated age plus 5 correctly.",
+  "clips": [
+   "The program greeted the user by name.",
+   "After converting the age string to int, it calculated age plus 5 correctly."
+  ]
+ },
+ {
+  "text": "Comment: for loop with a range of numbers.",
+  "clips": [
+   "Comment: for loop with a range of numbers."
+  ]
+ },
+ {
+  "text": "for loop: i takes values 0,1,2,3,4 from range(5). range(5) produces 5 numbers starting from zero.",
+  "clips": [
+   "for loop: i takes values 0,1,2,3,4 from range(5).",
+   "range(5) produces 5 numbers starting from zero."
+  ]
+ },
+ {
+  "text": "Each time through the loop, this runs. i changes value on every iteration.",
+  "clips": [
+   "Each time through the loop, this runs. i changes value on every iteration."
+  ]
+ },
+ {
+  "text": "Comment: while loop example.",
+  "clips": [
+   "Comment: while loop example."
+  ]
+ },
+ {
+  "text": "We start with n equal to 1.",
+  "clips": [
+   "We start with n equal to 1."
+  ]
+ },
+ {
+  "text": "The loop checks: is n less than or equal to 3? If True, run the block. If False, stop.",
+  "clips": [
+   "The loop checks: is n less than or equal to 3? If True, run the block. If False, stop."
+  ]
+ },
+ {
+  "text": "Print the step number.",
+  "clips": [
+   "Print the step number."
+  ]
+ },
+ {
+  "text": "n += 1 means n = n + 1. This increases n each loop. Without this, n would stay 1 forever: infinite loop!",
+  "clips": [
+   "n += 1 means n = n + 1. This increases n each loop.",
+   "Without this, n would stay 1 forever: infinite loop!"
+  ]
+ },
+ {
+  "text": "The for loop printed Count 0 through 4. The while loop printed Step 1 through 3, then stopped because n became 4 which is not <= 3.",
+  "clips": [
+   "The for loop printed Count 0 through 4.",
+   "The while loop printed Step 1 through 3, then stopped because n became 4 which is not <= 3."
+  ]
+ },
+ {
+  "text": "Comment: break example.",
+  "clips": [
+   "Comment: break example."
+  ]
+ },
+ {
+  "text": "Loop from 0 to 9.",
+  "clips": [
+   "Loop from 0 to 9."
+  ]
+ },
+ {
+  "text": "When i equals 5, we trigger the break.",
+  "clips": [
+   "When i equals 5, we trigger the break."
+  ]
+ },
+ {
+  "text": "break exits the entire loop immediately. No more iterations run.",
+  "clips": [
+   "break exits the entire loop immediately. No more iterations run."
+  ]
+ },
+ {
+  "text": "This print runs for every i that did NOT trigger the break, so 0,1,2,3,4.",
+  "clips": [
+   "This print runs for every i that did NOT trigger the break, so 0,1,2,3,4."
+  ]
+ },
+ {
+  "text": "A divider to separate the two examples.",
+  "clips": [
+   "A divider to separate the two examples."
+  ]
+ },
+ {
+  "text": "Comment: continue example.",
+  "clips": [
+   "Comment: continue example."
+  ]
+ },
+ {
+  "text": "New for loop from 0 to 4.",
+  "clips": [
+   "New for loop from 0 to 4."
+  ]
+ },
+ {
+  "text": "When i equals 2, we trigger continue.",
+  "clips": [
+   "When i equals 2, we trigger continue."
+  ]
+ },
+ {
+  "text": "Continue skips the rest of this iteration: Python jumps to the next cycle. The print below will not run when i is 2.",
+  "clips": [
+   "Continue skips the rest of this iteration: Python jumps to the next cycle.",
+   "The print below will not run when i is 2."
+  ]
+ },
+ {
+  "text": "This prints i for all values. Since we skipped 2, the output shows 0, 1, then 3, 4.",
+  "clips": [
+   "This prints i for all values. Since we skipped 2, the output shows 0, 1, then 3, 4."
+  ]
+ },
+ {
+  "text": "Break stopped the loop at 5 so only 0 to 4 printed. Continue skipped 2 so the second loop shows 0, 1, 3, 4 with 2 missing.",
+  "clips": [
+   "Break stopped the loop at 5 so only 0 to 4 printed.",
+   "Continue skipped 2 so the second loop shows 0, 1, 3, 4 with 2 missing."
+  ]
+ },
+ {
+  "text": "Comment: defining a function.",
+  "clips": [
+   "Comment: defining a function."
+  ]
+ },
+ {
+  "text": "def is the keyword. greet is the name. name in brackets is a parameter. The colon is required.",
+  "clips": [
+   "def is the keyword. greet is the name. name in brackets is a parameter.",
+   "The colon is required."
+  ]
+ },
+ {
+  "text": "The function body, indented 4 spaces. Runs when greet is called.",
+  "clips": [
+   "The function body, indented 4 spaces. Runs when greet is called."
+  ]
+ },
+ {
+  "text": "Comment: a function that returns a value.",
+  "clips": [
+   "Comment: a function that returns a value."
+  ]
+ },
+ {
+  "text": "The add function takes two parameters a and b.",
+  "clips": [
+   "The add function takes two parameters a and b."
+  ]
+ },
+ {
+  "text": "return sends the result back to the caller. add(10,5) computes 15 and returns it.",
+  "clips": [
+   "return sends the result back to the caller. add(10,5) computes 15 and returns it."
+  ]
+ },
+ {
+  "text": "Call greet with Priya as the argument. Python runs the body with name set to Priya.",
+  "clips": [
+   "Call greet with Priya as the argument. Python runs the body with name set to Priya."
+  ]
+ },
+ {
+  "text": "Call add with 10 and 5. Returns 15 which print then displays.",
+  "clips": [
+   "Call add with 10 and 5. Returns 15 which print then displays."
+  ]
+ },
+ {
+  "text": "Calling greet with Priya printed Hello Priya. Calling add with 10 and 5 computed and returned 15.",
+  "clips": [
+   "Calling greet with Priya printed Hello Priya.",
+   "Calling add with 10 and 5 computed and returned 15."
+  ]
+ },
+ {
+  "text": "Comment: default parameters.",
+  "clips": [
+   "Comment: default parameters."
+  ]
+ },
+ {
+  "text": "name has a default of student. If greet is called with no argument, name automatically becomes student.",
+  "clips": [
+   "name has a default of student.",
+   "If greet is called with no argument, name automatically becomes student."
+  ]
+ },
+ {
+  "text": "The function body prints Hello followed by name.",
+  "clips": [
+   "The function body prints Hello followed by name."
+  ]
+ },
+ {
+  "text": "We call greet with no argument, so the default value student is used.",
+  "clips": [
+   "We call greet with no argument, so the default value student is used."
+  ]
+ },
+ {
+  "text": "Comment: returning multiple values.",
+  "clips": [
+   "Comment: returning multiple values."
+  ]
+ },
+ {
+  "text": "calculate takes two parameters a and b.",
+  "clips": [
+   "calculate takes two parameters a and b."
+  ]
+ },
+ {
+  "text": "The return statement separates two values with a comma: sum first, then difference. Python handles multiple return values automatically.",
+  "clips": [
+   "The return statement separates two values with a comma: sum first, then difference.",
+   "Python handles multiple return values automatically."
+  ]
+ },
+ {
+  "text": "We call calculate with 10 and 4. The two returned values are unpacked into s and d.",
+  "clips": [
+   "We call calculate with 10 and 4. The two returned values are unpacked into s and d."
+  ]
+ },
+ {
+  "text": "We print both results with labels to confirm.",
+  "clips": [
+   "We print both results with labels to confirm."
+  ]
+ },
+ {
+  "text": "Calling greet with no argument used the default student. Calculate returned both 14 and 6, which were unpacked into separate variables.",
+  "clips": [
+   "Calling greet with no argument used the default student.",
+   "Calculate returned both 14 and 6, which were unpacked into separate variables."
+  ]
+ },
+ {
+  "text": "Comment: creating a list.",
+  "clips": [
+   "Comment: creating a list."
+  ]
+ },
+ {
+  "text": "A list called fruits. Square brackets define a list. Three string items separated by commas.",
+  "clips": [
+   "A list called fruits. Square brackets define a list.",
+   "Three string items separated by commas."
+  ]
+ },
+ {
+  "text": "Access first item using index 0. Indexing always starts at zero. fruits[0] gives Apple.",
+  "clips": [
+   "Access first item using index 0. Indexing always starts at zero. fruits gives Apple."
+  ]
+ },
+ {
+  "text": "Index -1 gives the last element regardless of list size. Here it gives Banana.",
+  "clips": [
+   "Index -1 gives the last element regardless of list size. Here it gives Banana."
+  ]
+ },
+ {
+  "text": "append() adds a new item to the end of the list. Now fruits has four items.",
+  "clips": [
+   "append() adds a new item to the end of the list. Now fruits has four items."
+  ]
+ },
+ {
+  "text": "len() returns the total count. Since we added Grapes, it returns 4.",
+  "clips": [
+   "len() returns the total count. Since we added Grapes, it returns 4."
+  ]
+ },
+ {
+  "text": "A for loop is perfect for visiting every item in a list. Each iteration, f holds the current item.",
+  "clips": [
+   "A for loop is perfect for visiting every item in a list.",
+   "Each iteration, f holds the current item."
+  ]
+ },
+ {
+  "text": "Print each item. The loop handles all four fruits automatically.",
+  "clips": [
+   "Print each item. The loop handles all four fruits automatically."
+  ]
+ },
+ {
+  "text": "Index 0 gave Apple. Index -1 gave Banana. After appending Grapes, len returned 4. The loop printed all four fruits.",
+  "clips": [
+   "Index 0 gave Apple. Index -1 gave Banana. After appending Grapes, len returned 4.",
+   "The loop printed all four fruits."
+  ]
+ },
+ {
+  "text": "Comment: creating a dictionary.",
+  "clips": [
+   "Comment: creating a dictionary."
+  ]
+ },
+ {
+  "text": "We open curly brackets to start the dictionary.",
+  "clips": [
+   "We open curly brackets to start the dictionary."
+  ]
+ },
+ {
+  "text": "name is the key, Arjun is the value. Colon separates key and value.",
+  "clips": [
+   "name is the key, Arjun is the value. Colon separates key and value."
+  ]
+ },
+ {
+  "text": "age key with integer value 14.",
+  "clips": [
+   "age key with integer value 14."
+  ]
+ },
+ {
+  "text": "grade key with string value A.",
+  "clips": [
+   "grade key with string value A."
+  ]
+ },
+ {
+  "text": "Closing bracket.",
+  "clips": [
+   "Closing bracket."
+  ]
+ },
+ {
+  "text": "Access a value using its key in square brackets. student[\"name\"] gives Arjun.",
+  "clips": [
+   "Access a value using its key in square brackets. student[\"name\"] gives Arjun."
+  ]
+ },
+ {
+  "text": "Add a new key-value pair: just assign to a new key. score is now added to the dictionary.",
+  "clips": [
+   "Add a new key-value pair: just assign to a new key. score is now added to the dictionary."
+  ]
+ },
+ {
+  "text": "Print the whole dictionary to see all key-value pairs including the new score.",
+  "clips": [
+   "Print the whole dictionary to see all key-value pairs including the new score."
+  ]
+ },
+ {
+  "text": "Accessing name gave Arjun. After adding score, printing the whole dictionary showed all four key-value pairs. Notice Python prints dictionary strings with single quotes.",
+  "clips": [
+   "Accessing name gave Arjun.",
+   "After adding score, printing the whole dictionary showed all four key-value pairs. Notice Python prints dictionary strings with single quotes."
+  ]
+ },
+ {
+  "text": "Create a string with extra spaces at both ends.",
+  "clips": [
+   "Create a string with extra spaces at both ends."
+  ]
+ },
+ {
+  "text": "strip() removes leading and trailing whitespace. Very useful when reading input.",
+  "clips": [
+   "strip() removes leading and trailing whitespace. Very useful when reading input."
+  ]
+ },
+ {
+  "text": "upper() converts all characters to uppercase.",
+  "clips": [
+   "upper() converts all characters to uppercase."
+  ]
+ },
+ {
+  "text": "lower() converts all to lowercase.",
+  "clips": [
+   "lower() converts all to lowercase."
+  ]
+ },
+ {
+  "text": "split(\",\") breaks the string at every comma and returns a list.",
+  "clips": [
+   "split(\",\") breaks the string at every comma and returns a list."
+  ]
+ },
+ {
+  "text": "Print the list to see the result.",
+  "clips": [
+   "Print the list to see the result."
+  ]
+ },
+ {
+  "text": "join combines the list items with \" - \" between each one.",
+  "clips": [
+   "join combines the list items with \" - \" between each one."
+  ]
+ },
+ {
+  "text": "len counts characters. Python has 6 characters.",
+  "clips": [
+   "len counts characters. Python has 6 characters."
+  ]
+ },
+ {
+  "text": "strip removed the spaces. upper and lower changed the case. split gave a list of fruits. join reassembled them with dashes. len counted 6 characters in Python.",
+  "clips": [
+   "strip removed the spaces. upper and lower changed the case. split gave a list of fruits.",
+   "join reassembled them with dashes. len counted 6 characters in Python."
+  ]
+ },
+ {
+  "text": "Comment: writing to a file.",
+  "clips": [
+   "Comment: writing to a file."
+  ]
+ },
+ {
+  "text": "Open notes.txt in write mode \"w\". The with statement ensures the file is automatically closed. f is the file object.",
+  "clips": [
+   "Open notes.txt in write mode \"w\".",
+   "The with statement ensures the file is automatically closed. f is the file object."
+  ]
+ },
+ {
+  "text": "Write first line. \\n creates a new line inside the file.",
+  "clips": [
+   "Write first line. \\n creates a new line inside the file."
+  ]
+ },
+ {
+  "text": "Write second line.",
+  "clips": [
+   "Write second line."
+  ]
+ },
+ {
+  "text": "Comment: reading from the file.",
+  "clips": [
+   "Comment: reading from the file."
+  ]
+ },
+ {
+  "text": "Open the same file in read mode \"r\".",
+  "clips": [
+   "Open the same file in read mode \"r\"."
+  ]
+ },
+ {
+  "text": "read() returns the entire file content as one string. Store it in content.",
+  "clips": [
+   "read() returns the entire file content as one string. Store it in content."
+  ]
+ },
+ {
+  "text": "Print the content. We will see both lines we wrote.",
+  "clips": [
+   "Print the content. We will see both lines we wrote."
+  ]
+ },
+ {
+  "text": "The program wrote two lines to notes.txt then read them back. Both lines appeared in the output exactly as written.",
+  "clips": [
+   "The program wrote two lines to notes.txt then read them back.",
+   "Both lines appeared in the output exactly as written."
+  ]
+ },
+ {
+  "text": "Import the math module: gives access to mathematical functions.",
+  "clips": [
+   "Import the math module: gives access to mathematical functions."
+  ]
+ },
+ {
+  "text": "Import the random module for random number generation.",
+  "clips": [
+   "Import the random module for random number generation."
+  ]
+ },
+ {
+  "text": "math.sqrt(16) computes the square root of 16 which is 4.0.",
+  "clips": [
+   "math.sqrt(16) computes the square root of 16 which is 4.0."
+  ]
+ },
+ {
+  "text": "math.pi gives the value of pi, approximately 3.14159.",
+  "clips": [
+   "math.pi gives the value of pi, approximately 3.14159."
+  ]
+ },
+ {
+  "text": "random.randint(1,10) picks a random whole number between 1 and 10 inclusive.",
+  "clips": [
+   "random.randint(1,10) picks a random whole number between 1 and 10 inclusive."
+  ]
+ },
+ {
+  "text": "Print the random number. It will be different each time you run the program.",
+  "clips": [
+   "Print the random number. It will be different each time you run the program."
+  ]
+ },
+ {
+  "text": "from math import factorial lets us use factorial directly without the math. prefix.",
+  "clips": [
+   "from math import factorial lets us use factorial directly without the math. prefix."
+  ]
+ },
+ {
+  "text": "factorial(5) computes 5! = 5×4×3×2×1 = 120.",
+  "clips": [
+   "factorial(5) computes 5! = 5×4×3×2×1 = 120."
+  ]
+ },
+ {
+  "text": "math.sqrt gave 4.0. math.pi gave pi to 15 decimal places. A random number between 1 and 10 was picked. factorial(5) gave 120.",
+  "clips": [
+   "math.sqrt gave 4.0. math.pi gave pi to 15 decimal places.",
+   "A random number between 1 and 10 was picked. factorial(5) gave 120."
+  ]
+ },
+ {
+  "text": "Bilkul sahi!",
+  "clips": [
+   "Bilkul sahi!"
+  ]
+ },
+ {
+  "text": "Correct, well done!",
+  "clips": [
+   "Correct, well done!"
+  ]
+ },
+ {
+  "text": "Shabaash! That's right.",
+  "clips": [
+   "Shabaash! That's right."
+  ]
+ },
+ {
+  "text": "Perfect answer!",
+  "clips": [
+   "Perfect answer!"
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Right Triangle Stars.",
+  "clips": [
+   "Shabaash! You solved Right Triangle Stars."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Inverted Triangle.",
+  "clips": [
+   "Shabaash! You solved Inverted Triangle."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Pyramid Pattern.",
+  "clips": [
+   "Shabaash! You solved Pyramid Pattern."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Number Triangle.",
+  "clips": [
+   "Shabaash! You solved Number Triangle."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Diamond Pattern.",
+  "clips": [
+   "Shabaash! You solved Diamond Pattern."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved FizzBuzz.",
+  "clips": [
+   "Shabaash! You solved FizzBuzz."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Fibonacci Series.",
+  "clips": [
+   "Shabaash! You solved Fibonacci Series."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Factorial Function.",
+  "clips": [
+   "Shabaash! You solved Factorial Function."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Check Prime Number.",
+  "clips": [
+   "Shabaash! You solved Check Prime Number."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Reverse a String.",
+  "clips": [
+   "Shabaash! You solved Reverse a String."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Count Vowels.",
+  "clips": [
+   "Shabaash! You solved Count Vowels."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved List Average.",
+  "clips": [
+   "Shabaash! You solved List Average."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Word Frequency.",
+  "clips": [
+   "Shabaash! You solved Word Frequency."
+  ]
+ },
+ {
+  "text": "Shabaash! You solved Safe Divide.",
+  "clips": [
+   "Shabaash! You solved Safe Divide."
+  ]
+ },
+ {
+  "text": "Hi! I'm Ms. Aanya. Chaliye, aaj hum Python mein loops seekhte hain. It's going to be fun!",
+  "clips": [
+   "Hi! I'm Ms. Aanya. Chaliye, aaj hum Python mein loops seekhte hain. It's going to be fun!"
+  ]
+ },
+ {
+  "text": "This is how fast I will speak.",
+  "clips": [
+   "This is how fast I will speak."
+  ]
+ },
+ {
+  "text": "**Bold** and `code` and [2] refs > quote # head",
+  "clips": [
+   "Bold and code and refs quote head"
+  ]
+ },
+ {
+  "text": "Here:\n```python\nprint(1)\n```\nDone.",
+  "clips": [
+   "Here: (see the code on screen) Done."
+  ]
+ },
+ {
+  "text": "Short.",
+  "clips": [
+   "Short."
+  ]
+ },
+ {
+  "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "clips": [
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ]
+ },
+ {
+  "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+  "clips": [
+   "word word word word word word word word word word word word word word word word word word",
+   "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word",
+   "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+  ]
+ },
+ {
+  "text": "Hindi line: yeh loop hai। Doosra vakya hai। Teesra.",
+  "clips": [
+   "Hindi line: yeh loop hai। Doosra vakya hai। Teesra."
+  ]
+ },
+ {
+  "text": "Emoji 😀 test 🌐 here → there.",
+  "clips": [
+   "Emoji test here → there."
+  ]
+ },
+ {
+  "text": "One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen.",
+  "clips": [
+   "One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen,",
+   "fourteen, fifteen."
+  ]
+ },
+ {
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail end of a sentence.",
+  "clips": [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail end of a sentence."
+  ]
+ },
+ {
+  "text": "  spaced   out\n\ntext  ",
+  "clips": [
+   "spaced out text"
+  ]
+ }
+]

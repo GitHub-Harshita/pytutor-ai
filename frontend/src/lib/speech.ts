@@ -112,6 +112,9 @@ export function naturalAvailable(): Promise<boolean> {
 // The first clip is short (about one phrase): the voice is generated per clip, so she starts
 // talking after ~2 s instead of waiting for a whole paragraph; the rest is fetched while she speaks.
 const FIRST_CLIP = 90;
+const NEXT_CLIP = 220; // short enough to be generated while the previous clip plays
+// Keep speakable() and chunksOf() in step with backend/app/services/speech_text.py: the server
+// pre-generates lesson audio under the same clip texts (tests/test_speech_text.py checks it).
 
 /** Split into sentence-sized clips: a short first one so she starts quickly. */
 export function chunksOf(text: string): string[] {
@@ -127,7 +130,7 @@ export function chunksOf(text: string): string[] {
     return [...parts, s];
   });
   for (const p of pieces.map((s) => s.trim()).filter(Boolean)) {
-    const limit = out.length === 0 ? FIRST_CLIP : 360;
+    const limit = out.length === 0 ? FIRST_CLIP : NEXT_CLIP;
     if (cur && cur.length + 1 + p.length > limit) {
       out.push(cur);
       cur = p;
@@ -185,7 +188,8 @@ async function playNatural(clean: string, gen: number): Promise<{ result: SpeakR
       return { result: "fallback", rest };
     }
     if (!isCurrent(gen)) return { result: "cancelled", rest };
-    if (parts[i + 1]) clip(parts[i + 1], ctrl.signal).catch(() => {}); // prefetch the next sentence
+    // fetch the next two clips while this one plays, so there's no gap between sentences
+    for (const next of parts.slice(i + 1, i + 3)) clip(next, ctrl.signal).catch(() => {});
     const r = await playBlob(blob, parts[i], gen);
     if (r === "cancelled" || r === "blocked") return { result: r, rest };
     if (r === "error") return { result: "fallback", rest };
