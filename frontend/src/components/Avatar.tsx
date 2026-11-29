@@ -126,14 +126,15 @@ export function Avatar({
         ))}
         {/* lips: darker upper lip, fuller lower lip, picked up from the painted smile */}
         <linearGradient id={`lip-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b9564b" />
-          <stop offset="0.45" stopColor="#c8655a" />
-          <stop offset="1" stopColor="#e08a7a" />
+          {/* sampled from the painted lips, so her lipstick doesn't change when she talks */}
+          <stop offset="0" stopColor="#d47c6a" />
+          <stop offset="0.45" stopColor="#cc6e5e" />
+          <stop offset="1" stopColor="#da7c6c" />
         </linearGradient>
         <linearGradient id={`lipshade-${id}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#000" stopOpacity="0.14" />
-          <stop offset="0.5" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.06" />
+          <stop offset="0" stopColor="#000" stopOpacity="0.1" />
+          <stop offset="0.45" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.2" />
         </linearGradient>
         <radialGradient id={`cavity-${id}`} cx="0.5" cy="0.25" r="0.75">
           <stop offset="0" stopColor="#2c0b0e" />
@@ -191,7 +192,7 @@ export function Avatar({
               <path ref={shadeRef} d={rest.outer} fill={`url(#lipshade-${id})`} />
               <path ref={innerRef} d={rest.inner} fill={`url(#cavity-${id})`} />
               <g clipPath={`url(#mouth-${id})`}>
-                <rect ref={teethRef} x={rest.l} y={MOUTH.cy - 1} width={rest.r - rest.l} height="0" rx="2" fill="#f4eee9" />
+                <rect ref={teethRef} x={rest.l} y={MOUTH.cy - 1} width={rest.r - rest.l} height="0" rx="2" fill="#efe6df" />
                 <ellipse ref={tongueRef} cx={MOUTH.cx} cy={MOUTH.cy} rx="0" ry="0" fill="#b3504c" />
               </g>
             </g>

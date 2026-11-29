@@ -98,7 +98,7 @@ export const useApp = create<AppState>((set, get) => ({
     if (!already) get().toast("Lesson marked as done", "good");
   },
   setView: (view) => set({ view }),
-  openModal: (modal, seed) => set({ modal, compilerSeed: seed ?? null }),
+  openModal: (modal, seed) => set(modal ? { modal, compilerSeed: seed ?? null, syllabusOpen: false, tutorOpen: false } : { modal, compilerSeed: seed ?? null }),
   setMessages: (fn) => set({ messages: fn(get().messages) }),
   setCaption: (caption) => set({ caption }),
   setSpeaking: (speaking) => set({ speaking }),

@@ -8,7 +8,7 @@ import { IconChart, IconMenu, IconMic, IconSettings, IconUser } from "./componen
 import { Notebook } from "./components/Notebook";
 import { SettingsModal } from "./components/Settings";
 import { Syllabus } from "./components/Syllabus";
-import { TutorPanel } from "./components/TutorPanel";
+import { TutorPanel, TutorDock } from "./components/TutorPanel";
 import { speak, stopSpeaking } from "./lib/speech";
 import { useListening } from "./lib/useVoice";
 import { voiceSupported } from "./lib/voice";
@@ -93,6 +93,7 @@ function Stage() {
           Ask Ms. Aanya{messages.length ? ` (${messages.filter((m) => m.role === "user").length})` : ""}
         </button>
       </div>
+      {(showLesson || messages.length > 0) && <TutorDock />}
       <div className="stage-body">
         {showLesson ? lesson.code ? <Chalkboard key={lesson.id} lesson={lesson} /> : <Notebook key={lesson.id} lesson={lesson} /> : <Chat />}
       </div>

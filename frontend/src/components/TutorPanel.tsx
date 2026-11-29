@@ -83,3 +83,37 @@ export function TutorPanel() {
     </aside>
   );
 }
+
+/**
+ * On tablets and phones the tutor panel is tucked away, so this slim bar above the lesson keeps
+ * Ms. Aanya on screen next to the board: her live face, what she's saying, and Stop/Repeat.
+ * Tapping it opens the full panel. Hidden on wide screens (the panel is always visible there).
+ */
+export function TutorDock() {
+  const { speaking, caption, set } = useApp();
+  const open = () => set({ tutorOpen: true });
+  return (
+    <div className="tutor-dock" aria-label="Ms. Aanya">
+      <button className={`tutor-dock-face${speaking ? " speaking" : ""}`} onClick={open} aria-label="Open Ms. Aanya panel">
+        <Avatar speaking={speaking} live crop="portrait" size={64} />
+      </button>
+      <button className="tutor-dock-text" onClick={open}>
+        <span className="tutor-dock-name">
+          Ms. Aanya <span>{speaking ? "· speaking" : "· your Python teacher"}</span>
+        </span>
+        <span className="tutor-dock-caption" aria-live="polite">
+          {caption || "Pick a lesson and I'll explain it out loud."}
+        </span>
+      </button>
+      {speaking ? (
+        <button className="btn btn-quiet btn-sm" onClick={stopSpeaking}>
+          Stop
+        </button>
+      ) : (
+        <button className="btn btn-quiet btn-sm" disabled={!caption} onClick={() => speak(caption)}>
+          Repeat
+        </button>
+      )}
+    </div>
+  );
+}

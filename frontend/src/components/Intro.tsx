@@ -29,7 +29,7 @@ function markSeen(seen: boolean) {
 export const resetIntro = () => markSeen(false);
 
 // Where she lands, in order of preference. Only targets actually on screen count.
-const TARGETS = [".tutor .tutor-face", ".chat-empty .avatar-circle", 'button[aria-label="Open Ms. Aanya panel"]'];
+const TARGETS = [".tutor .tutor-face", ".tutor-dock-face", ".chat-empty .avatar-circle", 'button[aria-label="Open Ms. Aanya panel"]'];
 function findTarget(): HTMLElement | null {
   for (const sel of TARGETS) {
     for (const el of document.querySelectorAll<HTMLElement>(sel)) {
