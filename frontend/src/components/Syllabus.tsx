@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useApp } from "../store";
-import { IconChart, IconCheck, IconFlask, IconLogout, IconSettings, IconShield, IconTerminal } from "./Icons";
+import { IconChart, IconCheck, IconFlask, IconLogout, IconSettings, IconTerminal } from "./Icons";
 
 export function Syllabus() {
-  const { lessons, lessonId, progress, openLesson, openModal, logout, syllabusOpen, user } = useApp();
+  const { lessons, lessonId, progress, openLesson, openModal, logout, syllabusOpen } = useApp();
   const completed = new Set(progress?.completed_lessons ?? []);
   const weak = new Set(progress?.weak ?? []);
 
@@ -66,11 +66,6 @@ export function Syllabus() {
         <button className="foot-link" onClick={() => openModal("dashboard")}>
           <IconChart /> My progress
         </button>
-        {user?.is_admin && (
-          <button className="foot-link" onClick={() => openModal("admin")}>
-            <IconShield /> Admin
-          </button>
-        )}
         <button className="foot-link only-xs" onClick={() => openModal("settings")}>
           <IconSettings /> Settings
         </button>

@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 # ---------- auth ----------
@@ -55,14 +55,6 @@ class UserOut(BaseModel):
     name: str
     email: str | None
     is_guest: bool
-    is_admin: bool = False
-
-    @model_validator(mode="after")
-    def _mark_admin(self):
-        from app.core.config import get_settings
-
-        self.is_admin = bool(not self.is_guest and self.email and self.email.lower() in get_settings().admin_email_set)
-        return self
 
 
 class TokenOut(BaseModel):

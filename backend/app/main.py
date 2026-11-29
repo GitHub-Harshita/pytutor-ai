@@ -18,7 +18,7 @@ from app.llm.base import LLMError
 from app.llm.factory import get_llm
 from app.models import KnowledgeChunk
 from app.rag.ingest import ingest
-from app.routers import admin, auth, chat, lessons, practice, progress, quiz, tts
+from app.routers import auth, chat, lessons, practice, progress, quiz, tts
 from app.schemas import HealthOut
 from app.services import tts as voice
 
@@ -89,7 +89,7 @@ async def request_context(request: Request, call_next):
     return response
 
 
-for r in (auth, lessons, chat, quiz, practice, progress, tts, admin):
+for r in (auth, lessons, chat, quiz, practice, progress, tts):
     app.include_router(r.router)
 
 

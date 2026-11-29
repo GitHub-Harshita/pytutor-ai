@@ -104,6 +104,8 @@ It installs Docker, asks for your Gemini key (and optionally a Gmail app passwor
 "Forgot password" emails), builds the root `Dockerfile`, keeps the database in `~/pytutor-data`,
 and serves the app over free HTTPS at `https://<ip-with-dashes>.sslip.io` via Caddy.
 Ship new code with `bash deploy/aws/update.sh`.
+See who signed up and how they're learning (server only, never on the website) with
+`bash deploy/aws/users.sh`, or `bash deploy/aws/users.sh their@email.com` for one student.
 
 ### Deploy to Hugging Face Spaces
 

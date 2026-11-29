@@ -54,37 +54,6 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
-// ---------- admin page ----------
-export type AdminOverview = {
-  registered: number; guests: number; active_7d: number; lessons_completed: number;
-  quiz_answers: number; quiz_accuracy: number | null; problems_solved: number; questions_asked: number;
-  signups_14d: { day: string; count: number }[];
-  top_lessons: { lesson_id: string; title: string; count: number }[];
-  recent_questions: { user_id: number; name: string; question: string; at: string }[];
-};
-export type AdminUserRow = {
-  id: number; name: string; email: string | null; joined: string; lessons_done: number; quiz_answers: number;
-  quiz_correct: number; problems_solved: number; questions: number; last_active: string;
-};
-export type AdminUserDetail = {
-  user: AdminUserRow;
-  lessons: { lesson_id: string; title: string; visits: number; completed: boolean; last_visited: string | null }[];
-  quizzes: { lesson: string; question: string; correct: boolean; at: string }[];
-  practice: { problem: string; passed: number; total: number; solved: boolean; at: string }[];
-  chats: { question: string; answer: string; rating: number | null; at: string }[];
-};
-
-/** Download the users CSV (needs the login token, so it can't be a plain link). */
-export async function downloadUsersCsv() {
-  const token = tokenStore.get();
-  const res = await fetch(BASE + "/api/admin/users.csv", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-  if (!res.ok) throw new ApiError(res.status, `Download failed (${res.status})`);
-  const url = URL.createObjectURL(await res.blob());
-  const a = Object.assign(document.createElement("a"), { href: url, download: `pytutor-users-${new Date().toISOString().slice(0, 10)}.csv` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export type TTSStatus = { available: boolean; model: string | null; default_voice: string; voices: { name: string; character: string }[] };
 
 /** Natural-voice clip for `text` (WAV). Throws ApiError with the HTTP status on failure. */
@@ -113,9 +82,6 @@ export const api = {
     post<AuthResponse>("/api/auth/reset", { email, code, password }),
   me: () => request<User>("/api/auth/me"),
   ttsStatus: () => request<TTSStatus>("/api/tts/status"),
-  adminOverview: () => request<AdminOverview>("/api/admin/overview"),
-  adminUsers: (q = "") => request<AdminUserRow[]>(`/api/admin/users?q=${encodeURIComponent(q)}`),
-  adminUser: (id: number) => request<AdminUserDetail>(`/api/admin/users/${id}`),
 
   lessons: () => request<{ lessons: Lesson[] }>("/api/lessons/all"),
   problems: () => request<{ problems: Problem[] }>("/api/practice"),

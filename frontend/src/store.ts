@@ -4,7 +4,7 @@ import { api, tokenStore } from "./api";
 import type { ChatMessage, Lesson, Problem, Progress, User } from "./types";
 
 export type View = "lesson" | "chat";
-export type Modal = null | "practice" | "compiler" | "dashboard" | "settings" | "admin";
+export type Modal = null | "practice" | "compiler" | "dashboard" | "settings";
 
 interface Toast {
   id: number;

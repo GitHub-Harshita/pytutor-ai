@@ -18,7 +18,6 @@ import { currentLesson, useApp, useSettings } from "./store";
 const PracticeModal = lazy(() => import("./components/Practice").then((m) => ({ default: m.PracticeModal })));
 const CompilerModal = lazy(() => import("./components/Compiler").then((m) => ({ default: m.CompilerModal })));
 const DashboardModal = lazy(() => import("./components/Dashboard").then((m) => ({ default: m.DashboardModal })));
-const AdminModal = lazy(() => import("./components/Admin").then((m) => ({ default: m.AdminModal })));
 
 function useThemeAndScale() {
   const { theme, fontScale } = useSettings();
@@ -145,7 +144,6 @@ function Workspace() {
         {modal === "practice" && <PracticeModal />}
         {modal === "compiler" && <CompilerModal />}
         {modal === "dashboard" && <DashboardModal />}
-        {modal === "admin" && <AdminModal />}
       </Suspense>
       {modal === "settings" && <SettingsModal />}
       {introOpen && <Intro onDone={() => set({ introOpen: false })} />}
