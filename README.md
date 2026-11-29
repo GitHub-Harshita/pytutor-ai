@@ -15,7 +15,7 @@ Ms. Aanya teaches Python to school and college students in India. She explains e
 through code line by line on a chalkboard, answers questions grounded in the course material (in English, Hindi
 or Hinglish), writes quizzes at each student's level, and reviews their practice code without giving away the answer.
 
-**Live demo:** `https://<your-cloud-run-url>` · **API docs:** `https://<your-api-url>/docs`
+**Live demo:** `<soon>` · **API docs:** `<soon>`
 
 <!-- Add 2 or 3 screenshots here: notebook lesson, chalkboard code lesson, chat with sources -->
 
