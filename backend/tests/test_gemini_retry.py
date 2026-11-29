@@ -18,6 +18,10 @@ class Chunk:
         self.text = text
 
 
+HANG = object()  # a model that never answers
+STALL = object()  # starts answering, then goes quiet
+
+
 class FakeModels:
     def __init__(self, script):
         self.script = script  # model -> list of outcomes (exception or text), consumed in order
@@ -34,6 +38,11 @@ class FakeModels:
         text = self._next(model)
 
         async def gen():
+            if text is HANG:
+                await asyncio.sleep(30)
+            if text is STALL:
+                yield Chunk("Loops ")
+                await asyncio.sleep(30)
             for word in text.split():
                 yield Chunk(word + " ")
 
@@ -41,6 +50,8 @@ class FakeModels:
 
     async def generate_content(self, model, contents, config):
         text = self._next(model)
+        if text is HANG:
+            await asyncio.sleep(30)
         return type("R", (), {"text": text})()
 
 
@@ -54,8 +65,11 @@ def provider(script, fallbacks=None):
 @pytest.fixture(autouse=True)
 def no_sleep(monkeypatch):
     monkeypatch.setattr(gemini, "RETRY_DELAY_SECONDS", 0)
+    for name in ("FIRST_TOKEN_TIMEOUT", "CHUNK_TIMEOUT", "COMPLETE_TIMEOUT"):
+        monkeypatch.setattr(gemini, name, 0.05)
+    gemini.GeminiProvider._cooldown.clear()
     real = asyncio.sleep
-    monkeypatch.setattr(gemini.asyncio, "sleep", lambda s: real(0))
+    monkeypatch.setattr(gemini.asyncio, "sleep", lambda s: real(0) if s < 5 else real(s))
 
 
 async def collect(p):
@@ -92,3 +106,31 @@ def test_quiz_calls_fall_back_too():
     p, fake = provider({"fast": [busy(), busy()], "main": ["{}"]})
     assert asyncio.run(p._complete("sys", "q", schema=None, fast=True)) == "{}"
     assert fake.calls == ["fast", "fast", "main"]
+
+
+def test_stuck_model_times_out_and_rests_for_the_next_student():
+    p, fake = provider({"main": [HANG], "fast": ["hi there", "second answer"]})
+    assert asyncio.run(collect(p)) == "hi there "
+    assert fake.calls == ["main", "fast"]  # the stuck model isn't tried twice
+    # next request skips the resting model entirely: no waiting
+    assert asyncio.run(collect(p)) == "second answer "
+    assert fake.calls == ["main", "fast", "fast"]
+
+
+def test_model_that_stops_mid_answer_reports_an_error():
+    p, _ = provider({"main": [STALL], "fast": ["never"]})
+    with pytest.raises(LLMError, match="mid-answer"):
+        asyncio.run(collect(p))
+
+
+def test_quiz_call_times_out_to_the_next_model():
+    p, fake = provider({"fast": [HANG], "main": ["{}"]})
+    assert asyncio.run(p._complete("sys", "q", schema=None, fast=True)) == "{}"
+    assert fake.calls == ["fast", "main"]
+
+
+def test_resting_model_comes_back_after_cooldown(monkeypatch):
+    p, fake = provider({"main": [HANG, "back again"], "fast": ["fallback"]})
+    asyncio.run(collect(p))
+    gemini.GeminiProvider._cooldown["main"] = 0  # cooldown over
+    assert asyncio.run(collect(p)) == "back again "

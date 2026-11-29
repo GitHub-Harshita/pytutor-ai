@@ -109,6 +109,10 @@ export function naturalAvailable(): Promise<boolean> {
   return status;
 }
 
+// The first clip is short (about one phrase): the voice is generated per clip, so she starts
+// talking after ~2 s instead of waiting for a whole paragraph; the rest is fetched while she speaks.
+const FIRST_CLIP = 90;
+
 /** Split into sentence-sized clips: a short first one so she starts quickly. */
 export function chunksOf(text: string): string[] {
   const out: string[] = [];
@@ -123,13 +127,20 @@ export function chunksOf(text: string): string[] {
     return [...parts, s];
   });
   for (const p of pieces.map((s) => s.trim()).filter(Boolean)) {
-    const limit = out.length === 0 ? 170 : 360;
+    const limit = out.length === 0 ? FIRST_CLIP : 360;
     if (cur && cur.length + 1 + p.length > limit) {
       out.push(cur);
       cur = p;
     } else cur = cur ? `${cur} ${p}` : p;
   }
   if (cur) out.push(cur);
+  // A long first sentence would keep her silent while it's generated: start with its first phrase.
+  if (out[0] && out[0].length > FIRST_CLIP) {
+    const head = out[0];
+    let cut = Math.max(head.lastIndexOf(", ", FIRST_CLIP), head.lastIndexOf("; ", FIRST_CLIP), head.lastIndexOf(": ", FIRST_CLIP));
+    if (cut < 30) cut = head.lastIndexOf(" ", FIRST_CLIP);
+    if (cut > 30) out.splice(0, 1, head.slice(0, cut + 1).trim(), head.slice(cut + 1).trim());
+  }
   return out;
 }
 
