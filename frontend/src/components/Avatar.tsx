@@ -10,7 +10,12 @@ import { useEffect, useId, useRef } from "react";
 import { lipSync, type MouthState } from "../lib/lipsync";
 
 // Landmarks measured on aanya.webp (512x512). If you swap the image, update these.
-const MOUTH = { cx: 255, cy: 328, width: 92 };
+// The painted lips (measured on aanya.webp): corners at (212, 325) and (302, 325), mouth line
+// dipping to y=331 in the middle, upper lip top at ~319, lower lip bottom at ~346.
+// The talking mouth is made from these painted lips themselves (moved and stretched), never
+// from a drawn colour, so her lipstick looks exactly the same on every screen.
+const MOUTH = { cx: 257, corner: 325, half: 45, line: 331, top: 318.5, bottom: 346 };
+const ctrl = (peak: number) => 2 * peak - MOUTH.corner; // quadratic control point for a curve peaking at `peak`
 // Each eye carries its own lid colours: light comes from her left (our right), so the
 // left lid sits in shade. Colours sampled from the skin around each eye.
 const EYES = [
@@ -39,23 +44,36 @@ const lidPath = (e: Eye) => {
 const lashPath = (e: Eye) => `M${e.cx - e.rx - 3} ${lidEdgeY(e)} Q${e.cx} ${e.cy + e.ry + 8} ${e.cx + e.rx + 3} ${lidEdgeY(e)}`;
 const lidCreasePath = (e: Eye) => `M${e.cx - e.rx * 0.8} ${e.cy - e.ry * 0.1} Q${e.cx} ${e.cy + e.ry * 0.55} ${e.cx + e.rx * 0.8} ${e.cy - e.ry * 0.1}`;
 
-function mouthPaths(m: MouthState) {
-  const { cx, cy, width } = MOUTH;
-  const w = width * (0.82 + 0.18 * m.wide) * (1 - 0.3 * m.round);
-  const l = cx - w / 2;
-  const r = cx + w / 2;
-  const openH = 30 * m.open;
-  const up = 8 + 2 * m.round; // upper-lip thickness
-  const low = 8 + openH; // how far the lower lip drops
-  // quadratic control points sit at 2x the peak offset so the curve peaks at the offset itself
-  const outer = `M${l} ${cy} Q${cx} ${cy - up * 2.2} ${r} ${cy} Q${cx} ${cy + low * 2} ${l} ${cy} Z`;
-  const inset = 5 + 2 * m.round;
-  const inner =
-    openH > 0.8
-      ? `M${l + inset} ${cy + 1} Q${cx} ${cy - up * 0.6} ${r - inset} ${cy + 1} Q${cx} ${cy + 2 + openH * 2} ${l + inset} ${cy + 1} Z`
-      : `M${cx} ${cy} Z`;
-  return { outer, inner, l, r, openH };
+function mouthShape(m: MouthState) {
+  const { cx, corner, half, line } = MOUTH;
+  const sx = (0.82 + 0.18 * m.wide) * (1 - 0.3 * m.round); // horizontal stretch, 1 at rest
+  const o = 26 * m.open; // how far the lower lip drops
+  const lift = 0.15 * o; // the upper lip rises a little too
+  const top = half * sx; // half-width of the upper lip
+  const bot = Math.max(half * 0.4, top - 0.65 * o); // the dropped lower lip narrows, like a real jaw
+  const stretch = (w: number, dy: number) => `translate(${cx * (1 - w / half)} ${dy}) scale(${w / half} 1)`;
+  // the opening: its top edge is the upper lip's mouth line, its bottom edge the lower lip's
+  const up = corner - lift;
+  const down = corner + o;
+  return {
+    l: cx - top,
+    r: cx + top,
+    o,
+    lift,
+    upper: stretch(top, -lift),
+    lower: stretch(bot, o),
+    cavity:
+      o > 0.6
+        ? `M${cx - top + 3} ${up} Q${cx} ${2 * (line - lift) - up} ${cx + top - 3} ${up} Q${cx + top - 1} ${up + 0.6 * (down - up)} ${cx + bot} ${down}` +
+          ` Q${cx} ${2 * (line + o) - down} ${cx - bot} ${down} Q${cx - top + 1} ${up + 0.6 * (down - up)} ${cx - top + 3} ${up} Z`
+        : `M${cx} ${line} Z`,
+  };
 }
+
+// Her painted lips, in image coordinates (they only get stretched and moved).
+const { cx: MX, corner: MC, half: MH, line: ML, top: MT, bottom: MB } = MOUTH;
+const UPPER_LIP = `M${MX - MH} ${MC} Q${MX} ${ctrl(MT)} ${MX + MH} ${MC} L${MX + MH} ${MC + 1.5} Q${MX} ${ctrl(ML + 1.5)} ${MX - MH} ${MC + 1.5} Z`;
+const LOWER_LIP = `M${MX - MH} ${MC - 1} Q${MX} ${ctrl(ML - 1.5)} ${MX + MH} ${MC - 1} L${MX + MH} ${MC} Q${MX} ${ctrl(MB)} ${MX - MH} ${MC} Z`;
 
 export function Avatar({
   size = 72,
@@ -71,9 +89,9 @@ export function Avatar({
 }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const mouthGroup = useRef<SVGGElement>(null);
-  const outerRef = useRef<SVGPathElement>(null);
-  const innerRef = useRef<SVGPathElement>(null);
-  const shadeRef = useRef<SVGPathElement>(null);
+  const upperRef = useRef<SVGImageElement>(null);
+  const lowerRef = useRef<SVGImageElement>(null);
+  const cavityRef = useRef<SVGPathElement>(null);
   const clipRef = useRef<SVGPathElement>(null);
   const teethRef = useRef<SVGRectElement>(null);
   const tongueRef = useRef<SVGEllipseElement>(null);
@@ -85,27 +103,28 @@ export function Avatar({
       if (!g) return;
       g.setAttribute("opacity", m.active.toFixed(3));
       if (m.active < 0.01) return;
-      const p = mouthPaths(m);
-      outerRef.current?.setAttribute("d", p.outer);
-      shadeRef.current?.setAttribute("d", p.outer);
-      innerRef.current?.setAttribute("d", p.inner);
-      clipRef.current?.setAttribute("d", p.inner);
+      const p = mouthShape(m);
+      upperRef.current?.setAttribute("transform", p.upper);
+      lowerRef.current?.setAttribute("transform", p.lower);
+      cavityRef.current?.setAttribute("d", p.cavity);
+      clipRef.current?.setAttribute("d", p.cavity);
       const teeth = teethRef.current;
       if (teeth) {
-        teeth.setAttribute("x", String(p.l));
-        teeth.setAttribute("width", String(p.r - p.l));
-        teeth.setAttribute("height", String(Math.min(7, p.openH * 0.45)));
+        teeth.setAttribute("x", String(p.l + 10));
+        teeth.setAttribute("y", String(MOUTH.line - p.lift - 3));
+        teeth.setAttribute("width", String(Math.max(0, p.r - p.l - 20)));
+        teeth.setAttribute("height", String(Math.min(5, p.o * 0.3) + 3));
       }
       const tongue = tongueRef.current;
       if (tongue) {
-        tongue.setAttribute("cy", String(MOUTH.cy + 2 + p.openH * 1.7));
+        tongue.setAttribute("cy", String(MOUTH.line + p.o * 0.95));
         tongue.setAttribute("rx", String((p.r - p.l) * 0.26));
-        tongue.setAttribute("ry", String(Math.max(0, p.openH * 0.55)));
+        tongue.setAttribute("ry", String(Math.max(0, p.o * 0.5)));
       }
     });
   }, [live]);
 
-  const rest = mouthPaths({ open: 0, wide: 1, round: 0, active: 0 });
+  const rest = mouthShape({ open: 0, wide: 1, round: 0, active: 0 });
 
   return (
     <svg
@@ -124,18 +143,16 @@ export function Avatar({
             <stop offset="1" stopColor={e.lid[2]} />
           </linearGradient>
         ))}
-        {/* lips: darker upper lip, fuller lower lip, picked up from the painted smile */}
-        <linearGradient id={`lip-${id}`} x1="0" y1="0" x2="0" y2="1">
-          {/* sampled from the painted lips, so her lipstick doesn't change when she talks */}
-          <stop offset="0" stopColor="#d47c6a" />
-          <stop offset="0.45" stopColor="#cc6e5e" />
-          <stop offset="1" stopColor="#da7c6c" />
-        </linearGradient>
-        <linearGradient id={`lipshade-${id}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#000" stopOpacity="0.1" />
-          <stop offset="0.45" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.2" />
-        </linearGradient>
+        {/* soft edges for the lip cut-outs, so they blend into the skin around them */}
+        <filter id={`feather-${id}`} x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="1.1" />
+        </filter>
+        <mask id={`upper-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <path d={UPPER_LIP} fill="#fff" filter={`url(#feather-${id})`} />
+        </mask>
+        <mask id={`lower-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <path d={LOWER_LIP} fill="#fff" filter={`url(#feather-${id})`} />
+        </mask>
         <radialGradient id={`cavity-${id}`} cx="0.5" cy="0.25" r="0.75">
           <stop offset="0" stopColor="#2c0b0e" />
           <stop offset="1" stopColor="#5a1d20" />
@@ -149,10 +166,10 @@ export function Avatar({
         </mask>
         {/* render-like softness on the drawn lips, so they don't look vector-flat */}
         <filter id={`lipsoft-${id}`} x="-10%" y="-30%" width="120%" height="160%">
-          <feGaussianBlur stdDeviation="0.6" />
+          <feGaussianBlur stdDeviation="0.7" />
         </filter>
         <clipPath id={`mouth-${id}`}>
-          <path ref={clipRef} d={rest.inner} />
+          <path ref={clipRef} d={rest.cavity} />
         </clipPath>
         {EYES.map((e, i) => (
           <clipPath id={`eye-${id}-${i}`} key={i}>
@@ -187,13 +204,14 @@ export function Avatar({
               height="512"
               mask={`url(#patch-${id})`}
             />
+            {/* her own painted lips: the upper one stretched and lifted, the lower one dropped */}
+            <image ref={upperRef} href="/avatar/aanya.webp" width="512" height="512" transform={rest.upper} mask={`url(#upper-${id})`} />
+            <image ref={lowerRef} href="/avatar/aanya.webp" width="512" height="512" transform={rest.lower} mask={`url(#lower-${id})`} />
             <g filter={`url(#lipsoft-${id})`}>
-              <path ref={outerRef} d={rest.outer} fill={`url(#lip-${id})`} />
-              <path ref={shadeRef} d={rest.outer} fill={`url(#lipshade-${id})`} />
-              <path ref={innerRef} d={rest.inner} fill={`url(#cavity-${id})`} />
+              <path ref={cavityRef} d={rest.cavity} fill={`url(#cavity-${id})`} />
               <g clipPath={`url(#mouth-${id})`}>
-                <rect ref={teethRef} x={rest.l} y={MOUTH.cy - 1} width={rest.r - rest.l} height="0" rx="2" fill="#efe6df" />
-                <ellipse ref={tongueRef} cx={MOUTH.cx} cy={MOUTH.cy} rx="0" ry="0" fill="#b3504c" />
+                <rect ref={teethRef} x={rest.l} y={MOUTH.line - 2} width={rest.r - rest.l} height="0" rx="3" fill="#e9ded6" />
+                <ellipse ref={tongueRef} cx={MOUTH.cx} cy={MOUTH.line} rx="0" ry="0" fill="#b3504c" />
               </g>
             </g>
           </g>
