@@ -15,6 +15,7 @@ import sys
 from datetime import UTC, datetime, timedelta, timezone
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.content import loader
@@ -149,8 +150,14 @@ def one(db: Session, email: str) -> str:
 
 
 def main(argv: list[str]) -> int:
-    with SessionLocal() as db:
-        print(one(db, argv[0]) if argv else everyone(db))
+    try:
+        with SessionLocal() as db:
+            print(one(db, argv[0]) if argv else everyone(db))
+    except OperationalError as e:
+        if "no such table" not in str(e):
+            raise
+        print("This database is empty (no users table). Run the report with: bash deploy/aws/users.sh")
+        return 1
     return 0
 
 

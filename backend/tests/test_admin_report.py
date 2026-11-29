@@ -36,3 +36,13 @@ def test_report_lists_students_and_shows_one_in_detail(client):
 def test_report_runs_as_a_command(capsys):
     assert admin_report.main([]) == 0
     assert "registered users" in capsys.readouterr().out
+
+
+def test_empty_database_gives_a_clear_message(tmp_path, capsys, monkeypatch):
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    empty = sessionmaker(bind=create_engine(f"sqlite:///{tmp_path / 'empty.db'}"))
+    monkeypatch.setattr(admin_report, "SessionLocal", empty)
+    assert admin_report.main([]) == 1
+    assert "database is empty" in capsys.readouterr().out
