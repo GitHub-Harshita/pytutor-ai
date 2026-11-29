@@ -34,6 +34,8 @@ if [ -f "$ENV_FILE" ]; then
 else
   echo "Paste your Gemini API key and press Enter (it stays hidden):"
   read -rs GEMINI_KEY; echo
+  echo "Your email for the Admin page (sign up on the site with this email to see it; Enter to skip):"
+  read -r ADMIN_EMAIL
   echo "Optional: Gmail address to send 'Forgot password' codes from (press Enter to skip):"
   read -r SMTP_USER
   SMTP_PASSWORD=""
@@ -45,6 +47,8 @@ else
   cat > "$ENV_FILE" <<ENV
 APP_ENV=prod
 GEMINI_API_KEY=${GEMINI_KEY}
+GEMINI_MODEL=gemini-3.5-flash-lite
+ADMIN_EMAILS=${ADMIN_EMAIL}
 JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n/+=')
 SMTP_HOST=$([ -n "$SMTP_USER" ] && echo smtp.gmail.com)
 SMTP_PORT=587

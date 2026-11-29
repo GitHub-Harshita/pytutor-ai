@@ -50,6 +50,14 @@ class Settings(BaseSettings):
 
     embed_dim: int = 768
 
+    # --- admin page ---
+    # Comma-separated emails that may open the Admin page (signed-up accounts, not guests).
+    admin_emails: str = ""
+
+    @property
+    def admin_email_set(self) -> set[str]:
+        return {e.strip().lower() for e in self.admin_emails.split(",") if e.strip()}
+
     # --- email (password reset codes) ---
     # Any SMTP account works: Gmail (app password), AWS SES, Brevo... Leave SMTP_HOST empty to turn
     # email off; in dev the reset code is then printed in the backend window instead.

@@ -26,6 +26,7 @@ export interface User {
   name: string;
   email: string | null;
   is_guest: boolean;
+  is_admin?: boolean;
 }
 
 export interface Source {
